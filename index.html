@@ -2,244 +2,211 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="AL Design — From moments to memories. Álbumes personalizados.">
-<title>AL Design — From moments to memories</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AL Design | From moments to memories</title>
 <style>
-:root{--ink:#30251f;--muted:#82766d;--cream:#f7f3ed;--paper:#fffdfa;--sand:#e8dfd3;--gold:#ad8c62;--line:#e8e0d7}
+:root{--cream:#f7f3ed;--paper:#fffdf9;--ink:#493b32;--muted:#85796e;--gold:#b49a72;--line:#e8dfd4}
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,sans-serif}
-button,a{font:inherit}
-.serif,h1,h2,h3,.brand{font-family:Georgia,'Times New Roman',serif}
-header{height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 6vw;border-bottom:1px solid var(--line);background:#fffdfa;position:sticky;top:0;z-index:5}
-.brand{font-size:25px;letter-spacing:5px}
-.brand small{display:block;font:9px Arial;letter-spacing:3px;text-align:center;margin-top:3px;color:var(--gold)}
-nav{display:flex;gap:28px}
-nav a{font-size:12px;letter-spacing:1.4px;text-decoration:none;color:var(--ink)}
-.cta{border:1px solid var(--ink);background:var(--ink);color:white;padding:13px 22px;letter-spacing:1px;font-size:11px;cursor:pointer}
-.hero{min-height:570px;display:grid;grid-template-columns:1fr 1fr;background:var(--cream)}
-.hero-copy{padding:105px 8vw 80px 10vw;display:flex;flex-direction:column;justify-content:center}
-.eyebrow{font-size:10px;letter-spacing:3px;color:var(--gold);text-transform:uppercase}
-.hero h1{font-size:clamp(42px,5vw,68px);font-weight:400;line-height:1.06;margin:22px 0}
-.hero p{max-width:390px;color:var(--muted);line-height:1.8;font-size:14px}
-.hero-art{background:linear-gradient(135deg,#d8c9b8,#bca58e 55%,#eee5da);display:flex;align-items:center;justify-content:center;padding:50px}
-.album{width:min(340px,85%);aspect-ratio:4/5;background:#eee7dc;box-shadow:20px 24px 45px #55433455;transform:rotate(3deg);display:flex;align-items:center;justify-content:center;text-align:center;position:relative}
-.album:before{content:'';position:absolute;inset:13px;border:1px solid #b7a58e}
-.album-label{font:24px Georgia;letter-spacing:4px;color:#6e5948}
-.album-label small{display:block;font:9px Arial;letter-spacing:3px;margin-top:12px}
-.section{padding:85px 7vw}
-.section-head{text-align:center;margin-bottom:42px}
-.section h2{font-size:38px;font-weight:400;margin:12px 0}
-.section-head p{color:var(--muted);font-size:13px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.tile{background:var(--cream);min-height:260px;padding:28px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden}
-.tile-art{position:absolute;inset:0;background:linear-gradient(145deg,#d9cbbb,#a99179);opacity:.75}
-.tile:nth-child(2) .tile-art{background:linear-gradient(145deg,#e4d9ca,#c0a994)}
-.tile:nth-child(3) .tile-art{background:linear-gradient(145deg,#d2c8bb,#92806e)}
-.tile h3,.tile p{position:relative;color:#fff;text-shadow:0 1px 8px #44382f}
-.tile h3{font-weight:400;font-size:25px;margin:0 0 6px}
-.tile p{font-size:12px;margin:0}
-.config{background:var(--cream)}
-.config-wrap{max-width:1000px;margin:auto;display:grid;grid-template-columns:1.2fr .8fr;gap:25px}
-.panel{background:white;padding:30px;border:1px solid var(--line)}
-label{display:block;font-size:11px;letter-spacing:1px;margin:18px 0 8px;color:var(--muted)}
-select,input{width:100%;padding:13px;border:1px solid var(--line);background:#fffdfa;color:var(--ink);font:inherit}
-.note{font-size:11px;color:var(--muted);line-height:1.6}
-.summary{background:#eee7dc;padding:30px}
-.summary h3{font-weight:400;font-size:25px}
-.price{font:38px Georgia;margin:12px 0}
-.summary-line{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #d9cdbf;font-size:13px}
-.summary-line.total{font-weight:bold;font-size:16px;border-bottom:0;padding-top:18px}
-.discount{color:#55734f}
-.footer{padding:45px 7vw;background:#30251f;color:#f8f2ea;text-align:center}
-.footer p{font-size:11px;letter-spacing:2px;color:#c8b7a4}
-@media(max-width:760px){
-header{padding:0 5vw}nav{display:none}
-.hero{grid-template-columns:1fr}.hero-copy{padding:75px 9vw}
-.hero-art{min-height:340px}.grid{grid-template-columns:1fr}
-.config-wrap{grid-template-columns:1fr}.section{padding:65px 6vw}
-}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.55}
+button,input,select{font:inherit}
+.wrap{max-width:1120px;margin:auto;padding:0 24px}
+.top{padding:22px 0;border-bottom:1px solid var(--line);background:#fffdf9}
+.brand{text-align:center}
+.monogram{font-family:Georgia,serif;font-size:42px;color:#765b47;line-height:1}
+.brandname{font-family:Georgia,serif;letter-spacing:5px;font-size:12px;margin-top:5px}
+.tag{font-size:9px;letter-spacing:2px;color:var(--muted);margin-top:6px}
+.hero{text-align:center;padding:72px 0 58px}
+.eyebrow{text-transform:uppercase;letter-spacing:3px;color:var(--gold);font-size:11px}
+.hero h1{font:normal clamp(34px,6vw,58px)/1.12 Georgia,serif;margin:17px 0}
+.hero p{max-width:610px;margin:auto;color:var(--muted);font-size:15px}
+.btn{display:inline-block;background:var(--ink);color:white;text-decoration:none;border:0;padding:13px 23px;letter-spacing:1px;font-size:11px;text-transform:uppercase;margin-top:25px}
+.section{padding:48px 0}
+.section-head{text-align:center;margin-bottom:28px}
+.section-head h2{font:normal 34px Georgia,serif;margin:7px 0}
+.section-head p{color:var(--muted);font-size:14px}
+.catalog{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:14px}
+.size-card{background:var(--paper);border:1px solid var(--line);padding:23px 18px;text-align:center}
+.size-card h3{font:normal 25px Georgia,serif;margin:0 0 9px}
+.price{font:normal 24px Georgia,serif}
+.size-card p{font-size:12px;color:var(--muted);margin:8px 0 0}
+.builder{background:var(--paper);border:1px solid var(--line);padding:clamp(18px,4vw,38px);margin:30px auto 70px;max-width:900px}
+.builder h2{font:normal 32px Georgia,serif;margin:0 0 6px}
+.intro,.muted{color:var(--muted);font-size:13px}
+.step{border-top:1px solid var(--line);padding:24px 0}
+.step h3{font:normal 21px Georgia,serif;margin:0 0 14px}
+.field{margin:13px 0}
+.field label{display:block;font-size:12px;margin-bottom:7px}
+.field input,.field select{width:100%;border:1px solid var(--line);background:white;padding:11px;color:var(--ink)}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:9px}
+.choice{display:flex;gap:9px;align-items:flex-start;border:1px solid var(--line);padding:12px;background:white;font-size:12px}
+.choice input{margin-top:3px}
+.choice strong{display:block;font-size:13px}
+.choice small{color:var(--muted)}
+.subpanel{background:#f8f5f0;border:1px solid var(--line);padding:15px;margin-top:12px}
+.subpanel h4{font:normal 17px Georgia,serif;margin:0 0 10px}
+.swatches{display:flex;flex-wrap:wrap;gap:9px}
+.swatch{width:34px;height:34px;border-radius:50%;border:2px solid white;box-shadow:0 0 0 1px #cfc4b7;cursor:pointer}
+.swatch[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink)}
+.summary{background:#f3eee7;padding:20px;margin-top:20px}
+.summary h3{font:normal 23px Georgia,serif;margin:0 0 12px}
+.line,.total{display:flex;justify-content:space-between;gap:15px;padding:5px 0}
+.line{font-size:13px}
+.total{border-top:1px solid #d8cbbd;margin-top:10px;padding-top:12px;font:normal 25px Georgia,serif}
+.discount{color:#53714e}
+.fine{font-size:11px;color:var(--muted);margin-top:12px}
+.footer{text-align:center;padding:30px 0 45px;color:var(--muted);font-size:11px;letter-spacing:1px}
+.pill{background:#eee7de;padding:4px 8px;font-size:10px}
+@media(max-width:600px){.wrap{padding:0 16px}.hero{padding:50px 0 42px}.builder{padding:18px}.total{font-size:21px}}
 </style>
 </head>
 <body>
-<header>
-<div class="brand">AL<small>DESIGN · FROM MOMENTS TO MEMORIES</small></div>
-<nav>
-<a href="#albumes">ÁLBUMES</a>
-<a href="#galeria">GALERÍA</a>
-<a href="#crear">CREA TU ÁLBUM</a>
-</nav>
-<button class="cta" onclick="document.querySelector('#crear').scrollIntoView({behavior:'smooth'})">COMENZAR</button>
+<header class="top">
+<div class="wrap brand">
+<div class="monogram">AL</div>
+<div class="brandname">DESIGN</div>
+<div class="tag">FROM MOMENTS TO MEMORIES</div>
+</div>
 </header>
-
 <main>
-<section class="hero">
-<div class="hero-copy">
-<span class="eyebrow">ÁLBUMES PERSONALIZADOS</span>
-<h1>Historias que<br>merecen quedarse.</h1>
-<p>Diseñamos álbumes únicos para convertir tus momentos favoritos en recuerdos que podrás tocar, compartir y conservar toda la vida.</p>
-<div style="margin-top:22px">
-<button class="cta" onclick="document.querySelector('#crear').scrollIntoView({behavior:'smooth'})">DISEÑA TU ÁLBUM</button>
-</div>
-</div>
-<div class="hero-art">
-<div class="album"><div class="album-label">YOUR<br>STORY<small>AL DESIGN</small></div></div>
-</div>
+<section class="hero wrap">
+<div class="eyebrow">Álbumes personalizados</div>
+<h1>Historias que merecen<br>quedarse para siempre.</h1>
+<p>Diseñamos álbumes para conservar tus momentos más especiales. Elige el tamaño, número de fotografías y acabados para cotizar tu álbum.</p>
+<a class="btn" href="#configurador">Crear mi álbum</a>
 </section>
-
-<section class="section" id="albumes">
+<section class="section wrap">
 <div class="section-head">
-<span class="eyebrow">NUESTROS ÁLBUMES</span>
-<h2>Un formato para cada historia</h2>
-<p>Elige el tamaño ideal para tus recuerdos.</p>
+<div class="eyebrow">Nuestra colección</div>
+<h2>Elige tu tamaño</h2>
+<p>Todos nuestros álbumes incluyen 15 hojas.</p>
 </div>
-<div class="grid">
-<article class="tile"><div class="tile-art"></div><h3>Pequeños tesoros</h3><p>Formatos 6” y 8”</p></article>
-<article class="tile"><div class="tile-art"></div><h3>Historias para volver</h3><p>Formatos 10” y 12”</p></article>
-<article class="tile"><div class="tile-art"></div><h3>Ediciones especiales</h3><p>Formato 14”</p></article>
-</div>
+<div class="catalog" id="catalog"></div>
+<p class="fine" style="text-align:center">Precios expresados en pesos mexicanos (MXN).</p>
 </section>
-
-<section class="section config" id="crear">
-<div class="section-head">
-<span class="eyebrow">TU ÁLBUM, A TU MANERA</span>
-<h2>Comienza a diseñarlo</h2>
-<p>El precio se actualiza automáticamente según tus fotografías.</p>
+<section class="wrap" id="configurador">
+<div class="builder">
+<div class="eyebrow">Tu proyecto</div>
+<h2>Configura tu álbum</h2>
+<p class="intro">Selecciona tus preferencias. El precio se actualizará automáticamente.</p>
+<div class="step">
+<h3>01. Tamaño y fotografías</h3>
+<div class="field"><label for="size">Tamaño del álbum</label><select id="size"></select></div>
+<div class="field"><label for="photos">¿Cuántas fotografías quieres incluir?</label><input id="photos" type="number" min="1" max="1000" value="60"></div>
+<p class="muted" id="capacityNote"></p>
+<div class="field"><label for="extraSheets">Hojas adicionales voluntarias</label><input id="extraSheets" type="number" min="0" max="100" value="0"></div>
+<p class="muted">Puedes agregar hojas para que las fotografías tengan más espacio, aunque no hayas llegado al límite incluido.</p>
+<div id="discountNote" class="muted"></div>
 </div>
-
-<div class="config-wrap">
-<div class="panel">
-<label for="size">TAMAÑO DEL ÁLBUM</label>
-<select id="size">
-<option value="6">6 pulgadas</option>
-<option value="8">8 pulgadas</option>
-<option value="10" selected>10 pulgadas</option>
-<option value="12">12 pulgadas</option>
-<option value="14">14 pulgadas</option>
-</select>
-
-<label for="photos">¿CUÁNTAS FOTOGRAFÍAS QUIERES?</label>
-<input id="photos" type="number" min="1" max="1000" value="80">
-<p class="note" id="limit"></p>
-
-<label for="extraSheets">HOJAS ADICIONALES VOLUNTARIAS</label>
-<input id="extraSheets" type="number" min="0" max="100" value="0">
-<p class="note">Puedes agregar hojas extra para que tus fotografías tengan más espacio, aunque no hayas llegado al límite de fotos.</p>
-
-<label for="cover">ESTILO DE PORTADA</label>
-<select id="cover">
-<option>Por definir</option>
-<option>Vinipiel</option>
-<option>Impresión personalizada</option>
-</select>
-
-<p class="note">En la siguiente etapa agregaremos materiales, colores, acabados, extras y carga de fotografías.</p>
+<div class="step"><h3>02. Portada</h3><div class="choices" id="coverChoices"></div><div id="coverDetails"></div></div>
+<div class="step"><h3>03. Contraportada</h3><div class="choices" id="backChoices"></div><div id="backDetails"></div></div>
+<div class="step"><h3>04. Lomo</h3><div class="choices" id="spineChoices"></div><div id="spineDetails"></div></div>
+<div class="step">
+<h3>05. Color de vinipiel</h3>
+<p class="muted">El mismo muestrario se utiliza en portada, contraportada y lomo.</p>
+<div class="swatches" id="swatches"></div>
+<div class="fine" id="swatchLabel">Selecciona un color.</div>
+<p class="fine">Muestrario ilustrativo temporal. En la versión final se integrarán las fotografías del muestrario real.</p>
 </div>
-
-<aside class="summary">
-<span class="eyebrow">RESUMEN</span>
-<h3>Tu inversión estimada</h3>
-<div class="price" id="price">$3,300</div>
-<div class="summary-line"><span>Precio base</span><strong id="basePrice">$3,300</strong></div>
-<div class="summary-line"><span>Fotos incluidas</span><strong id="includedPhotos">160</strong></div>
-<div class="summary-line"><span>Hojas extra automáticas</span><strong id="automaticSheets">0</strong></div>
-<div class="summary-line"><span>Hojas extra voluntarias</span><strong id="voluntarySheets">0</strong></div>
-<div class="summary-line"><span>Costo de hojas extra</span><strong id="sheetCost">$0</strong></div>
-<div class="summary-line discount" id="discountLine" style="display:none"><span>Descuento 10%</span><strong id="discountAmount">-$0</strong></div>
-<div class="summary-line total"><span>TOTAL</span><strong id="totalPrice">$3,300</strong></div>
-<p class="note" id="calculationNote">Precio estimado. Se confirmará al completar tu pedido.</p>
-<button class="cta" style="width:100%;margin-top:18px" onclick="alert('¡Gracias! Seguiremos habilitando las opciones para completar tu álbum.')">CONTINUAR</button>
-</aside>
+<div class="summary">
+<h3>Resumen de tu cotización</h3>
+<div id="summaryLines"></div>
+<div class="total"><span>Total estimado</span><span id="total">$0</span></div>
+<div class="fine">Cotización informativa. El proyecto todavía no se guarda ni se envía.</div>
 </div>
-</section>
-
-<section class="section" id="galeria">
-<div class="section-head">
-<span class="eyebrow">INSPIRACIÓN</span>
-<h2>Cada recuerdo tiene su lugar</h2>
-<p>Muy pronto podrás explorar álbumes por ocasión.</p>
-</div>
-<div class="grid">
-<article class="tile"><div class="tile-art"></div><h3>Familia & bebés</h3></article>
-<article class="tile"><div class="tile-art"></div><h3>Celebraciones</h3></article>
-<article class="tile"><div class="tile-art"></div><h3>Viajes & aventuras</h3></article>
 </div>
 </section>
 </main>
-
-<footer class="footer">
-<div class="brand">AL<small style="color:#c6a77f">DESIGN</small></div>
-<p>FROM MOMENTS TO MEMORIES</p>
-</footer>
-
+<footer class="footer">AL DESIGN · FROM MOMENTS TO MEMORIES</footer>
 <script>
-const catalog = {
-  6:  {price:1900, baseMax:60, free:10, perSheet:8, sheetPrice:150},
-  8:  {price:2800, baseMax:100,free:20, perSheet:15,sheetPrice:150},
-  10: {price:3300, baseMax:130,free:30, perSheet:20,sheetPrice:200},
-  12: {price:4000, baseMax:150,free:30, perSheet:20,sheetPrice:200},
-  14: {price:4900, baseMax:180,free:30, perSheet:20,sheetPrice:200}
+const products={
+'6':{price:1900,base:60,free:10,per:8,sheet:150,discount:null},
+'8':{price:2800,base:100,free:20,per:15,sheet:150,discount:50},
+'10':{price:3300,base:130,free:30,per:20,sheet:200,discount:65},
+'12':{price:4000,base:150,free:30,per:20,sheet:200,discount:75},
+'14':{price:4900,base:180,free:30,per:20,sheet:200,discount:90}
 };
-
+const fmt=n=>new Intl.NumberFormat('es-MX',{style:'currency',currency:'MXN',maximumFractionDigits:0}).format(n);
+const catalog=document.getElementById('catalog');
 const size=document.getElementById('size');
-const photos=document.getElementById('photos');
-const extraSheets=document.getElementById('extraSheets');
-
-const money=value=>value.toLocaleString('es-MX',{
-  style:'currency',currency:'MXN',maximumFractionDigits:0
+Object.entries(products).forEach(([inch,p])=>{
+catalog.insertAdjacentHTML('beforeend',`<article class="size-card"><h3>${inch} pulgadas</h3><div class="price">${fmt(p.price)}</div><p>Hasta ${p.base+p.free} fotografías</p><p>15 hojas incluidas</p></article>`);
+size.insertAdjacentHTML('beforeend',`<option value="${inch}">${inch} pulgadas — ${fmt(p.price)}</option>`);
 });
-
-function updatePrice(){
-  const item=catalog[size.value];
-  let photoCount=Math.max(1,Math.floor(Number(photos.value)||1));
-  photos.value=photoCount;
-
-  const included=item.baseMax+item.free;
-  const excess=Math.max(0,photoCount-included);
-  const automaticSheets=Math.ceil(excess/item.perSheet);
-  const voluntary=Math.max(0,Math.floor(Number(extraSheets.value)||0));
-  extraSheets.value=voluntary;
-
-  const totalSheets=automaticSheets+voluntary;
-  const sheetCost=totalSheets*item.sheetPrice;
-
-  // El descuento se evalúa con el máximo de fotos de catálogo,
-  // sin sumar las fotografías adicionales gratuitas.
-  const hasDiscount=photoCount<=item.baseMax/2;
-  const subtotal=item.price+sheetCost;
-  const discount=hasDiscount?subtotal*0.10:0;
-  const total=subtotal-discount;
-
-  document.getElementById('limit').textContent=
-    `Precio base: ${money(item.price)} (hasta ${included} fotografías: ${item.baseMax} del paquete + ${item.free} adicionales gratuitas). Incluye 15 hojas.`;
-
-  document.getElementById('price').textContent=money(total);
-  document.getElementById('basePrice').textContent=money(item.price);
-  document.getElementById('includedPhotos').textContent=included;
-  document.getElementById('automaticSheets').textContent=automaticSheets;
-  document.getElementById('voluntarySheets').textContent=voluntary;
-  document.getElementById('sheetCost').textContent=money(sheetCost);
-  document.getElementById('totalPrice').textContent=money(total);
-
-  const discountLine=document.getElementById('discountLine');
-  discountLine.style.display=hasDiscount?'flex':'none';
-  document.getElementById('discountAmount').textContent='-'+money(discount);
-
-  let note=`Cada hoja adicional admite hasta ${item.perSheet} fotografías y cuesta ${money(item.sheetPrice)}.`;
-  if(excess>0){
-    note+=` Se agregan ${automaticSheets} hoja(s) automáticamente por las fotografías adicionales.`;
-  }
-  if(hasDiscount){
-    note+=' Se aplicó el descuento del 10%.';
-  }
-  document.getElementById('calculationNote').textContent=note;
+size.value='6';
+const options={
+cover:[['vinyl','Vinipiel lisa','Incluida',0],['photo','Fotografía impresa','Incluida',0],['engrave','Vinipiel con grabado en caliente','+$350',350],['acrylic','Acrílico','+$850',850]],
+back:[['vinyl','Vinipiel lisa','Incluida',0],['photo','Fotografía impresa','+$150',150],['engrave','Vinipiel con grabado en caliente','+$350',350],['acrylic','Acrílico','+$850',850]],
+spine:[['vinyl','Vinipiel lisa','Incluida',0],['engrave','Vinipiel con grabado','+$350',350]]
+};
+function renderChoices(key,id){
+document.getElementById(id).innerHTML=options[key].map((o,i)=>`<label class="choice"><input type="radio" name="${key}" value="${o[0]}" ${i===0?'checked':''}><span><strong>${o[1]}</strong><small>${o[2]}</small></span></label>`).join('');
 }
-
-size.addEventListener('change',updatePrice);
-photos.addEventListener('input',updatePrice);
-extraSheets.addEventListener('input',updatePrice);
-updatePrice();
+renderChoices('cover','coverChoices');
+renderChoices('back','backChoices');
+renderChoices('spine','spineChoices');
+const swatches=[['Arena','#c9b79f'],['Marfil','#e9e1d4'],['Beige','#bda991'],['Taupe','#927d6b'],['Café','#654b3b'],['Chocolate','#392b25'],['Negro','#252321'],['Rosa palo','#c9a6a0'],['Azul','#536779'],['Verde olivo','#77765e'],['Gris','#8e8d89'],['Blanco','#f5f1e9']];
+let selectedColor='Arena';
+document.getElementById('swatches').innerHTML=swatches.map(([name,color],i)=>`<button class="swatch" type="button" title="${name}" aria-label="${name}" aria-pressed="${i===0}" style="background:${color}" data-name="${name}"></button>`).join('');
+document.getElementById('swatches').addEventListener('click',e=>{
+const b=e.target.closest('button.swatch');if(!b)return;
+selectedColor=b.dataset.name;
+document.querySelectorAll('.swatch').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+document.getElementById('swatchLabel').textContent='Color seleccionado: '+selectedColor;
+});
+function selected(key){return document.querySelector(`input[name="${key}"]:checked`).value}
+function textField(id,label){return `<div class="field"><label for="${id}">${label}</label><input type="text" id="${id}" placeholder="Escribe aquí"></div>`}
+function selectField(id,label,values){return `<div class="field"><label for="${id}">${label}</label><select id="${id}">${values.map(v=>`<option>${v}</option>`).join('')}</select></div>`}
+function engravePanel(prefix,title){
+return `<div class="subpanel"><h4>Grabado en caliente · ${title}</h4><p class="muted">El grabado se realiza en caliente. El tono puede variar dependiendo del color de la vinipiel seleccionada.</p>${textField(prefix+'Text','Texto para grabar')}${selectField(prefix+'Font','Tipo de letra',['Normal','Cursiva'])}${selectField(prefix+'Size','Tamaño',['Chico','Mediano','Grande'])}${selectField(prefix+'Place','Ubicación',['Arriba','Abajo','En medio','Esquinado'])}</div>`;
+}
+function renderDetails(){
+const cover=selected('cover'),back=selected('back'),spine=selected('spine');
+const coverBox=document.getElementById('coverDetails');
+const backBox=document.getElementById('backDetails');
+const spineBox=document.getElementById('spineDetails');
+coverBox.innerHTML='';backBox.innerHTML='';spineBox.innerHTML='';
+if(cover==='photo'){
+coverBox.innerHTML=`<div class="subpanel"><h4>Diseño de portada fotográfica</h4><div class="choices">
+<label class="choice"><input type="radio" name="photoDesign" value="Una fotografía" checked><span>Una fotografía</span></label>
+<label class="choice"><input type="radio" name="photoDesign" value="Dos o tres fotografías"><span>Dos o tres fotografías</span></label>
+<label class="choice"><input type="radio" name="photoDesign" value="Composición / collage familiar"><span>Composición / collage familiar</span></label>
+<label class="choice"><input type="radio" name="photoDesign" value="Diseño especial personalizado"><span>Diseño especial personalizado</span></label>
+</div>${textField('coverTitle','¿Qué quieres que diga el título de tu portada?')}</div>`;
+}
+if(cover==='engrave')coverBox.innerHTML=engravePanel('cover','Portada');
+if(back==='engrave')backBox.innerHTML=engravePanel('back','Contraportada');
+if(spine==='engrave'){
+spineBox.innerHTML=`<div class="subpanel"><h4>Grabado del lomo</h4><p class="muted">El grabado se realiza en caliente. El tono puede variar dependiendo del color de la vinipiel seleccionada.</p>${textField('spineText','Texto para el lomo')}${selectField('spineFont','Tipo de letra',['Normal','Cursiva'])}${selectField('spinePlace','Ubicación',['Arriba','En medio','Abajo'])}</div>`;
+}
+}
+['cover','back','spine'].forEach(k=>document.getElementById(k+'Choices').addEventListener('change',()=>{renderDetails();update();}));
+function update(){
+const p=products[size.value];
+const photos=Math.max(1,Math.floor(Number(document.getElementById('photos').value)||1));
+const vol=Math.max(0,Math.floor(Number(document.getElementById('extraSheets').value)||0));
+const automatic=Math.ceil(Math.max(0,photos-(p.base+p.free))/p.per);
+const sheets=automatic+vol;
+const eligible=p.discount!==null&&photos<=p.discount;
+const cover=options.cover.find(x=>x[0]===selected('cover'));
+const back=options.back.find(x=>x[0]===selected('back'));
+const spine=options.spine.find(x=>x[0]===selected('spine'));
+const extras=cover[3]+back[3]+spine[3];
+const sheetCost=sheets*p.sheet;
+const subtotal=p.price+sheetCost+extras;
+const discount=eligible?subtotal*.10:0;
+const total=subtotal-discount;
+document.getElementById('capacityNote').textContent=`Este tamaño incluye ${p.base} fotografías base y ${p.free} fotografías adicionales sin costo (máximo ${p.base+p.free}) dentro de las 15 hojas. Capacidad de referencia: ${p.per} fotografías por hoja.`;
+document.getElementById('discountNote').innerHTML=p.discount===null?'Este tamaño no participa en el descuento del 10%.':`Descuento del 10% ${eligible?'<span class="pill">Aplicado</span>':'<span class="pill">No aplica</span>'}: disponible con hasta ${p.discount} fotografías. Se calcula sobre el subtotal completo.`;
+const rows=[['Álbum '+size.value+' pulgadas',p.price],['Hojas adicionales automáticas ('+automatic+')',automatic*p.sheet],['Hojas adicionales voluntarias ('+vol+')',vol*p.sheet],['Acabados seleccionados',extras]];
+document.getElementById('summaryLines').innerHTML=rows.filter(r=>r[1]!==0||r[0].startsWith('Álbum')).map(r=>`<div class="line"><span>${r[0]}</span><span>${fmt(r[1])}</span></div>`).join('')+(eligible?`<div class="line discount"><span>Descuento 10%</span><span>−${fmt(discount)}</span></div>`:'');
+document.getElementById('total').textContent=fmt(total);
+}
+size.addEventListener('change',update);
+['photos','extraSheets'].forEach(id=>document.getElementById(id).addEventListener('input',update));
+renderDetails();
+update();
 </script>
 </body>
 </html>
