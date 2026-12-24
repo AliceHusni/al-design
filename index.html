@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="es">
 <head>
@@ -62,6 +61,7 @@ button,input,select{font:inherit}
 </style>
 </head>
 <body>
+
 <header class="top">
 <div class="wrap brand">
 <div class="monogram">AL</div>
@@ -69,6 +69,7 @@ button,input,select{font:inherit}
 <div class="tag">FROM MOMENTS TO MEMORIES</div>
 </div>
 </header>
+
 <main>
 <section class="hero wrap">
 <div class="eyebrow">Álbumes personalizados</div>
@@ -76,6 +77,7 @@ button,input,select{font:inherit}
 <p>Diseñamos álbumes para conservar tus momentos más especiales. Elige el tamaño, número de fotografías y acabados para cotizar tu álbum.</p>
 <a class="btn" href="#configurador">Crear mi álbum</a>
 </section>
+
 <section class="section wrap">
 <div class="section-head">
 <div class="eyebrow">Nuestra colección</div>
@@ -85,11 +87,13 @@ button,input,select{font:inherit}
 <div class="catalog" id="catalog"></div>
 <p class="fine" style="text-align:center">Precios expresados en pesos mexicanos (MXN).</p>
 </section>
+
 <section class="wrap" id="configurador">
 <div class="builder">
 <div class="eyebrow">Tu proyecto</div>
 <h2>Configura tu álbum</h2>
 <p class="intro">Selecciona tus preferencias. El precio se actualizará automáticamente.</p>
+
 <div class="step">
 <h3>01. Tamaño y fotografías</h3>
 <div class="field"><label for="size">Tamaño del álbum</label><select id="size"></select></div>
@@ -99,9 +103,25 @@ button,input,select{font:inherit}
 <p class="muted">Puedes agregar hojas para que las fotografías tengan más espacio, aunque no hayas llegado al límite incluido.</p>
 <div id="discountNote" class="muted"></div>
 </div>
-<div class="step"><h3>02. Portada</h3><div class="choices" id="coverChoices"></div><div id="coverDetails"></div></div>
-<div class="step"><h3>03. Contraportada</h3><div class="choices" id="backChoices"></div><div id="backDetails"></div></div>
-<div class="step"><h3>04. Lomo</h3><div class="choices" id="spineChoices"></div><div id="spineDetails"></div></div>
+
+<div class="step">
+<h3>02. Portada</h3>
+<div class="choices" id="coverChoices"></div>
+<div id="coverDetails"></div>
+</div>
+
+<div class="step">
+<h3>03. Contraportada</h3>
+<div class="choices" id="backChoices"></div>
+<div id="backDetails"></div>
+</div>
+
+<div class="step">
+<h3>04. Lomo</h3>
+<div class="choices" id="spineChoices"></div>
+<div id="spineDetails"></div>
+</div>
+
 <div class="step">
 <h3>05. Color de vinipiel</h3>
 <p class="muted">El mismo muestrario se utiliza en portada, contraportada y lomo.</p>
@@ -109,16 +129,20 @@ button,input,select{font:inherit}
 <div class="fine" id="swatchLabel">Selecciona un color.</div>
 <p class="fine">Muestrario ilustrativo temporal. En la versión final se integrarán las fotografías del muestrario real.</p>
 </div>
+
 <div class="summary">
 <h3>Resumen de tu cotización</h3>
 <div id="summaryLines"></div>
 <div class="total"><span>Total estimado</span><span id="total">$0</span></div>
 <div class="fine">Cotización informativa. El proyecto todavía no se guarda ni se envía.</div>
 </div>
+
 </div>
 </section>
 </main>
+
 <footer class="footer">AL DESIGN · FROM MOMENTS TO MEMORIES</footer>
+
 <script>
 const products={
 '6':{price:1900,base:60,free:10,per:8,sheet:150,discount:null},
@@ -127,130 +151,269 @@ const products={
 '12':{price:4000,base:150,free:30,per:20,sheet:200,discount:75},
 '14':{price:4900,base:180,free:30,per:20,sheet:200,discount:90}
 };
+
 const fmt=n=>new Intl.NumberFormat('es-MX',{style:'currency',currency:'MXN',maximumFractionDigits:0}).format(n);
 const catalog=document.getElementById('catalog');
 const size=document.getElementById('size');
+
 Object.entries(products).forEach(([inch,p])=>{
 catalog.insertAdjacentHTML('beforeend',`<article class="size-card"><h3>${inch} pulgadas</h3><div class="price">${fmt(p.price)}</div><p>Hasta ${p.base+p.free} fotografías</p><p>15 hojas incluidas</p></article>`);
 size.insertAdjacentHTML('beforeend',`<option value="${inch}">${inch} pulgadas — ${fmt(p.price)}</option>`);
 });
+
 size.value='6';
+
 const options={
-cover:[['vinyl','Vinipiel lisa','Incluida',0],['photo','Fotografía impresa','Incluida',0],['engrave','Vinipiel con grabado en caliente','+$350',350],['acrylic','Acrílico','+$850',850]],
-back:[['vinyl','Vinipiel lisa','Incluida',0],['photo','Fotografía impresa','+$150',150],['engrave','Vinipiel con grabado en caliente','+$350',350],['acrylic','Acrílico','+$850',850]],
-spine:[['vinyl','Vinipiel lisa','Incluida',0],['engrave','Vinipiel con grabado','+$350',350]]
+cover:[
+['vinyl','Vinipiel lisa','Incluida',0],
+['photo','Fotografía impresa','Incluida',0],
+['engrave','Vinipiel con grabado en caliente','+$350',350],
+['acrylic','Acrílico','+$850',850]
+],
+back:[
+['vinyl','Vinipiel lisa','Incluida',0],
+['photo','Fotografía impresa','+$150',150],
+['engrave','Vinipiel con grabado en caliente','+$350',350],
+['acrylic','Acrílico','+$850',850]
+],
+spine:[
+['vinyl','Vinipiel lisa','Incluida',0],
+['engrave','Vinipiel con grabado','+$350',350]
+]
 };
+
 function renderChoices(key,id){
 document.getElementById(id).innerHTML=options[key].map((o,i)=>`<label class="choice"><input type="radio" name="${key}" value="${o[0]}" ${i===0?'checked':''}><span><strong>${o[1]}</strong><small>${o[2]}</small></span></label>`).join('');
 }
+
 renderChoices('cover','coverChoices');
 renderChoices('back','backChoices');
 renderChoices('spine','spineChoices');
-const swatches=[['Arena','#c9b79f'],['Marfil','#e9e1d4'],['Beige','#bda991'],['Taupe','#927d6b'],['Café','#654b3b'],['Chocolate','#392b25'],['Negro','#252321'],['Rosa palo','#c9a6a0'],['Azul','#536779'],['Verde olivo','#77765e'],['Gris','#8e8d89'],['Blanco','#f5f1e9']];
+
+const swatches=[
+['Arena','#c9b79f'],
+['Marfil','#e9e1d4'],
+['Beige','#bda991'],
+['Taupe','#927d6b'],
+['Café','#654b3b'],
+['Chocolate','#392b25'],
+['Negro','#252321'],
+['Rosa palo','#c9a6a0'],
+['Azul','#536779'],
+['Verde olivo','#77765e'],
+['Gris','#8e8d89'],
+['Blanco','#f5f1e9']
+];
+
 let selectedColor='Arena';
+
 document.getElementById('swatches').innerHTML=swatches.map(([name,color],i)=>`<button class="swatch" type="button" title="${name}" aria-label="${name}" aria-pressed="${i===0}" style="background:${color}" data-name="${name}"></button>`).join('');
+
 document.getElementById('swatches').addEventListener('click',e=>{
-const b=e.target.closest('button.swatch');if(!b)return;
+const b=e.target.closest('button.swatch');
+if(!b)return;
 selectedColor=b.dataset.name;
 document.querySelectorAll('.swatch').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
 document.getElementById('swatchLabel').textContent='Color seleccionado: '+selectedColor;
 });
-function selected(key){return document.querySelector(`input[name="${key}"]:checked`).value}
-function textField(id,label){return `<div class="field"><label for="${id}">${label}</label><input type="text" id="${id}" placeholder="Escribe aquí"></div>`}
-function selectField(id,label,values){return `<div class="field"><label for="${id}">${label}</label><select id="${id}">${values.map(v=>`<option>${v}</option>`).join('')}</select></div>`}
-function engravePanel(prefix,title){
-return `<div class="subpanel"><h4>Grabado en caliente · ${title}</h4><p class="muted">El grabado se realiza en caliente. El tono puede variar dependiendo del color de la vinipiel seleccionada.</p>${textField(prefix+'Text','Texto para grabar')}${selectField(prefix+'Font','Tipo de letra',['Normal','Cursiva'])}${selectField(prefix+'Size','Tamaño',['Chico','Mediano','Grande'])}${selectField(prefix+'Place','Ubicación',['Arriba','Abajo','En medio','Esquinado'])}</div>`;
+
+function selected(key){
+return document.querySelector(`input[name="${key}"]:checked`).value;
 }
+
+function textField(id,label){
+return `<div class="field"><label for="${id}">${label}</label><input type="text" id="${id}" placeholder="Escribe aquí"></div>`;
+}
+
+function selectField(id,label,values){
+return `<div class="field"><label for="${id}">${label}</label><select id="${id}">${values.map(v=>`<option>${v}</option>`).join('')}</select></div>`;
+}
+
+function engravePanel(prefix,title,isSpine=false){
+let fields=
+`${textField(prefix+'Text','Texto para grabar')}
+${selectField(prefix+'Font','Tipo de letra',['Normal','Cursiva'])}`;
+
+if(isSpine){
+fields+=selectField(prefix+'Place','Ubicación',['Arriba','En medio','Abajo']);
+}else{
+fields+=selectField(prefix+'Size','Tamaño',['Chico','Mediano','Grande']);
+fields+=selectField(prefix+'Place','Ubicación',['Arriba','Abajo','En medio','Esquinado']);
+}
+
+return `<div class="subpanel">
+<h4>Grabado en caliente · ${title}</h4>
+<p class="muted">El grabado se realiza en caliente. El tono puede variar dependiendo del color de la vinipiel seleccionada.</p>
+${fields}
+</div>`;
+}
+
+const examples={
+'Una fotografía':{
+title:'Ejemplo de portada con una fotografía',
+url:'https://raw.githubusercontent.com/AliceHusni/al-design/refs/heads/main/832eeb4e-1a40-4d75-bb86-3a01a571c4c4%202.JPG'
+},
+'Dos fotografías':{
+title:'Ejemplo de portada con dos fotografías',
+url:'https://raw.githubusercontent.com/AliceHusni/al-design/refs/heads/main/dosfotos.jpg'
+},
+'Tres fotografías':{
+title:'Ejemplo de portada con tres fotografías',
+url:'https://raw.githubusercontent.com/AliceHusni/al-design/refs/heads/main/tresfotos.jpg'
+},
+'Diseño especial personalizado':{
+title:'Ejemplo de diseño especial personalizado',
+url:'https://raw.githubusercontent.com/AliceHusni/al-design/refs/heads/main/Portada%20rosa%20con%20rostro%20difuminado.png'
+}
+};
+
 function renderDetails(){
-const cover=selected('cover'),back=selected('back'),spine=selected('spine');
+const cover=selected('cover');
+const back=selected('back');
+const spine=selected('spine');
+
 const coverBox=document.getElementById('coverDetails');
 const backBox=document.getElementById('backDetails');
 const spineBox=document.getElementById('spineDetails');
-coverBox.innerHTML='';backBox.innerHTML='';spineBox.innerHTML='';
-  if(cover==='acrylic'){
-coverBox.innerHTML='<div class="subpanel"><h4>Ejemplo de portada de acrílico</h4><img src="https://raw.githubusercontent.com/AliceHusni/al-design/main/portada-acrilico.png" alt="Ejemplo de portada de acrílico" style="width:220px;height:180px;object-fit:contain;display:block;margin:12px auto;border:1px solid #e8dfd4;"></div>';
+
+coverBox.innerHTML='';
+backBox.innerHTML='';
+spineBox.innerHTML='';
+
+/* PORTADA */
+if(cover==='acrylic'){
+coverBox.innerHTML=`
+<div class="subpanel">
+<h4>Ejemplo de portada de acrílico</h4>
+<img src="https://raw.githubusercontent.com/AliceHusni/al-design/main/portada-acrilico.png"
+alt="Ejemplo de portada de acrílico"
+style="width:220px;height:180px;object-fit:contain;display:block;margin:12px auto;border:1px solid #e8dfd4;">
+</div>`;
 }
-if(back==='acrylic'){
+
 if(cover==='photo'){
-  coverBox.innerHTML=`<div class="subpanel">
-  <h4>Diseño de portada fotográfica</h4>
-  <div class="choices">
-  <label class="choice"><input type="radio" name="photoDesign" value="Una fotografía" checked><span>Una fotografía</span></label>
-  <label class="choice"><input type="radio" name="photoDesign" value="Dos fotografías"><span>Dos fotografías</span></label>
-  <label class="choice"><input type="radio" name="photoDesign" value="Tres fotografías"><span>Tres fotografías</span></label>
-  <label class="choice"><input type="radio" name="photoDesign" value="Diseño especial personalizado"><span>Diseño especial personalizado</span></label>
-  </div>
-  <div class="subpanel" id="photoExample"></div>
-  ${textField('coverTitle','¿Qué quieres que diga el título de tu portada?')}
-  </div>`;
-
-  const examples={
-    'Una fotografía':{
-      title:'Ejemplo de portada con una fotografía',
-      url:'https://raw.githubusercontent.com/AliceHusni/al-design/refs/heads/main/832eeb4e-1a40-4d75-bb86-3a01a571c4c4%202.JPG'
-    },
-    'Dos fotografías':{
-      title:'Ejemplo de portada con dos fotografías',
-      url:'https://raw.githubusercontent.com/AliceHusni/al-design/refs/heads/main/dosfotos.jpg'
-    },
-    'Tres fotografías':{
-      title:'Ejemplo de portada con tres fotografías',
-      url:'https://raw.githubusercontent.com/AliceHusni/al-design/refs/heads/main/tresfotos.jpg'
-    },
-    'Diseño especial personalizado':{
-      title:'Ejemplo de diseño especial personalizado',
-      url:'https://raw.githubusercontent.com/AliceHusni/al-design/refs/heads/main/Portada%20rosa%20con%20rostro%20difuminado.png'
-    }
-  };
-
-  const showExample=()=>{
-    const choice=coverBox.querySelector('input[name="photoDesign"]:checked').value;
-    const example=examples[choice];
-    coverBox.querySelector('#photoExample').innerHTML=
-      `<h4>${example.title}</h4>
-      <img src="${example.url}" alt="${example.title}" style="display:block;width:220px;max-height:280px;object-fit:contain;margin:15px auto;">`;
-  };
-
-  coverBox.querySelectorAll('input[name="photoDesign"]').forEach(input=>{
-    input.addEventListener('change',showExample);
-  });
-
-  showExample();
-}
+coverBox.innerHTML=`
+<div class="subpanel">
+<h4>Diseño de portada fotográfica</h4>
+<div class="choices">
+<label class="choice"><input type="radio" name="photoDesign" value="Una fotografía" checked><span>Una fotografía</span></label>
+<label class="choice"><input type="radio" name="photoDesign" value="Dos fotografías"><span>Dos fotografías</span></label>
+<label class="choice"><input type="radio" name="photoDesign" value="Tres fotografías"><span>Tres fotografías</span></label>
+<label class="choice"><input type="radio" name="photoDesign" value="Diseño especial personalizado"><span>Diseño especial personalizado</span></label>
+</div>
+<div class="subpanel" id="photoExample"></div>
 ${textField('coverTitle','¿Qué quieres que diga el título de tu portada?')}
+</div>`;
+
+const showExample=()=>{
+const choice=coverBox.querySelector('input[name="photoDesign"]:checked').value;
+const example=examples[choice];
+
+coverBox.querySelector('#photoExample').innerHTML=`
+<h4>${example.title}</h4>
+<img src="${example.url}" alt="${example.title}"
+style="display:block;width:220px;max-height:280px;object-fit:contain;margin:15px auto;">`;
+};
+
+coverBox.querySelectorAll('input[name="photoDesign"]').forEach(input=>{
+input.addEventListener('change',showExample);
+});
+
+showExample();
 }
-if(cover==='engrave')coverBox.innerHTML=engravePanel('cover','Portada');
-if(back==='engrave')backBox.innerHTML=engravePanel('back','Contraportada');
+
+if(cover==='engrave'){
+coverBox.innerHTML=engravePanel('cover','Portada');
+}
+
+/* CONTRAPORTADA */
+if(back==='acrylic'){
+backBox.innerHTML=`
+<div class="subpanel">
+<h4>Ejemplo de contraportada de acrílico</h4>
+<img src="https://raw.githubusercontent.com/AliceHusni/al-design/main/portada-acrilico.png"
+alt="Ejemplo de acrílico"
+style="width:220px;height:180px;object-fit:contain;display:block;margin:12px auto;border:1px solid #e8dfd4;">
+</div>`;
+}
+
+if(back==='photo'){
+backBox.innerHTML=`
+<div class="subpanel">
+<h4>Contraportada con fotografía impresa</h4>
+<p class="muted">La fotografía se imprimirá en la contraportada del álbum.</p>
+</div>`;
+}
+
+if(back==='engrave'){
+backBox.innerHTML=engravePanel('back','Contraportada');
+}
+
+/* LOMO */
 if(spine==='engrave'){
-spineBox.innerHTML=`<div class="subpanel"><h4>Grabado del lomo</h4><p class="muted">El grabado se realiza en caliente. El tono puede variar dependiendo del color de la vinipiel seleccionada.</p>${textField('spineText','Texto para el lomo')}${selectField('spineFont','Tipo de letra',['Normal','Cursiva'])}${selectField('spinePlace','Ubicación',['Arriba','En medio','Abajo'])}</div>`;
+spineBox.innerHTML=engravePanel('spine','Lomo',true);
 }
 }
-['cover','back','spine'].forEach(k=>document.getElementById(k+'Choices').addEventListener('change',()=>{renderDetails();update();}));
+
+['cover','back','spine'].forEach(k=>{
+document.getElementById(k+'Choices').addEventListener('change',()=>{
+renderDetails();
+update();
+});
+});
+
 function update(){
 const p=products[size.value];
 const photos=Math.max(1,Math.floor(Number(document.getElementById('photos').value)||1));
 const vol=Math.max(0,Math.floor(Number(document.getElementById('extraSheets').value)||0));
+
 const automatic=Math.ceil(Math.max(0,photos-(p.base+p.free))/p.per);
 const sheets=automatic+vol;
 const eligible=p.discount!==null&&photos<=p.discount;
+
 const cover=options.cover.find(x=>x[0]===selected('cover'));
 const back=options.back.find(x=>x[0]===selected('back'));
 const spine=options.spine.find(x=>x[0]===selected('spine'));
+
 const extras=cover[3]+back[3]+spine[3];
 const sheetCost=sheets*p.sheet;
 const subtotal=p.price+sheetCost+extras;
 const discount=eligible?subtotal*.10:0;
 const total=subtotal-discount;
-document.getElementById('capacityNote').textContent=`Este tamaño incluye ${p.base} fotografías base y ${p.free} fotografías adicionales sin costo (máximo ${p.base+p.free}) dentro de las 15 hojas. Capacidad de referencia: ${p.per} fotografías por hoja.`;
-document.getElementById('discountNote').innerHTML=p.discount===null?'Este tamaño no participa en el descuento del 10%.':`Descuento del 10% ${eligible?'<span class="pill">Aplicado</span>':'<span class="pill">No aplica</span>'}: disponible con hasta ${p.discount} fotografías. Se calcula sobre el subtotal completo.`;
-const rows=[['Álbum '+size.value+' pulgadas',p.price],['Hojas adicionales automáticas ('+automatic+')',automatic*p.sheet],['Hojas adicionales voluntarias ('+vol+')',vol*p.sheet],['Acabados seleccionados',extras]];
-document.getElementById('summaryLines').innerHTML=rows.filter(r=>r[1]!==0||r[0].startsWith('Álbum')).map(r=>`<div class="line"><span>${r[0]}</span><span>${fmt(r[1])}</span></div>`).join('')+(eligible?`<div class="line discount"><span>Descuento 10%</span><span>−${fmt(discount)}</span></div>`:'');
+
+document.getElementById('capacityNote').textContent=
+`Este tamaño incluye ${p.base} fotografías base y ${p.free} fotografías adicionales sin costo (máximo ${p.base+p.free}) dentro de las 15 hojas. Capacidad de referencia: ${p.per} fotografías por hoja.`;
+
+document.getElementById('discountNote').innerHTML=
+p.discount===null
+?'Este tamaño no participa en el descuento del 10%.'
+:`Descuento del 10% ${eligible?'<span class="pill">Aplicado</span>':'<span class="pill">No aplica</span>'}: disponible con hasta ${p.discount} fotografías. Se calcula sobre el subtotal completo.`;
+
+const rows=[
+['Álbum '+size.value+' pulgadas',p.price],
+['Hojas adicionales automáticas ('+automatic+')',automatic*p.sheet],
+['Hojas adicionales voluntarias ('+vol+')',vol*p.sheet],
+['Acabados seleccionados',extras]
+];
+
+document.getElementById('summaryLines').innerHTML=
+rows.filter(r=>r[1]!==0||r[0].startsWith('Álbum'))
+.map(r=>`<div class="line"><span>${r[0]}</span><span>${fmt(r[1])}</span></div>`)
+.join('')+
+(eligible?`<div class="line discount"><span>Descuento 10%</span><span>−${fmt(discount)}</span></div>`:'');
+
 document.getElementById('total').textContent=fmt(total);
 }
+
 size.addEventListener('change',update);
-['photos','extraSheets'].forEach(id=>document.getElementById(id).addEventListener('input',update));
+
+['photos','extraSheets'].forEach(id=>{
+document.getElementById(id).addEventListener('input',update);
+});
+
 renderDetails();
 update();
 </script>
+
 </body>
 </html>
