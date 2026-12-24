@@ -167,6 +167,12 @@ const coverBox=document.getElementById('coverDetails');
 const backBox=document.getElementById('backDetails');
 const spineBox=document.getElementById('spineDetails');
 coverBox.innerHTML='';backBox.innerHTML='';spineBox.innerHTML='';
+  if(cover==='acrylic'){
+coverBox.innerHTML=`<div class="subpanel"><h4>Ejemplo de portada de acrílico</h4><img src="./Álbum de bebé con letras azules.png" alt="Ejemplo de portada de acrílico" style="width:100%;max-width:420px;border-radius:10px;display:block;margin:12px auto;"><p class="muted">Ejemplo de álbum con placa de acrílico transparente.</p></div>`;
+}
+if(back==='acrylic'){
+backBox.innerHTML=`<div class="subpanel"><h4>Ejemplo de contraportada de acrílico</h4><img src="./Álbum de bebé con letras azules.png" alt="Ejemplo de contraportada de acrílico" style="width:100%;max-width:420px;border-radius:10px;display:block;margin:12px auto;"><p class="muted">Ejemplo de acabado en acrílico.</p></div>`;
+}
 if(cover==='photo'){
 coverBox.innerHTML=`<div class="subpanel"><h4>Diseño de portada fotográfica</h4><div class="choices">
 <label class="choice"><input type="radio" name="photoDesign" value="Una fotografía" checked><span>Una fotografía</span></label>
