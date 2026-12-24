@@ -141,7 +141,9 @@ back:[['vinyl','Vinipiel lisa','Incluida',0],['photo','Fotografía impresa','+$1
 spine:[['vinyl','Vinipiel lisa','Incluida',0],['engrave','Vinipiel con grabado','+$350',350]]
 };
 function renderChoices(key,id){
-document.getElementById(id).innerHTML=options[key].map((o,i)=>`<label class="choice"><input type="radio" name="${key}" value="${o[0]}" ${i===0?'checked':''}><span><strong>${o[1]}</strong><small>${o[2]}</small></span></label>`).join('');
+
+document.getElementById(id).innerHTML=options[key].map((o,i)=>`<label class="choice"><input type="radio" name="${key}" value="${o[0]}" ${i===0?'checked':''}><span><strong>${o[1]}</strong><small>${o[2]}</small>${o[0]==='vinyl'?'<img src="https://raw.githubusercontent.com/AliceHusni/al-design/refs/heads/main/Tres%20a%CC%81lbumes%20sobre%20ma%CC%81rmol%20beige.png" alt="Ejemplo de vinipiel lisa" style="width:220px;max-width:100%;height:auto;display:block;margin-top:10px;">':''}</span></label>`).join('');
+
 }
 renderChoices('cover','coverChoices');
 renderChoices('back','backChoices');
