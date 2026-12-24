@@ -179,7 +179,12 @@ coverBox.innerHTML=`<div class="subpanel"><h4>Diseño de portada fotográfica</h
 <label class="choice"><input type="radio" name="photoDesign" value="Dos fotografías"><span>Dos fotografías</span></label>
 <label class="choice"><input type="radio" name="photoDesign" value="Tres fotografías"><span>Tres fotografías</span></label>
 <label class="choice"><input type="radio" name="photoDesign" value="Diseño especial personalizado"><span>Diseño especial personalizado</span></label>
-</div><div class="subpanel"><h4>Ejemplo de portada con una fotografía</h4><img src="https://raw.githubusercontent.com/AliceHusni/al-design/refs/heads/main/832eeb4e-1a40-4d75-bb86-3a01a571c4c4%202.JPG" alt="Ejemplo de portada con una fotografía" style="display:block;width:220px;max-height:280px;object-fit:contain;margin:15px auto;"></div>${textField('coverTitle','¿Qué quieres que diga el título de tu portada?')}</div>`;
+</div><div class="subpanel"><h4>Ejemplo de portada con una fotografía</h4><img src="https://raw.githubusercontent.com/AliceHusni/al-design/refs/heads/main/832eeb4e-1a40-4d75-bb86-3a01a571c4c4%202.JPG" alt="Ejemplo de portada con una fotografía" style="display:block;width:220px;max-height:280px;object-fit:contain;margin:15px auto;"></div>
+<div class="subpanel">
+<h4>Ejemplo de portada con dos fotografías</h4>
+<img src="https://raw.githubusercontent.com/AliceHusni/al-design/refs/heads/main/dosfotos.jpg" alt="Ejemplo de portada con dos fotografías" style="display:block;width:220px;max-height:280px;object-fit:contain;margin:15px auto;">
+</div>
+${textField('coverTitle','¿Qué quieres que diga el título de tu portada?')}
 }
 if(cover==='engrave')coverBox.innerHTML=engravePanel('cover','Portada');
 if(back==='engrave')backBox.innerHTML=engravePanel('back','Contraportada');
