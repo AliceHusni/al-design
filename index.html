@@ -182,13 +182,33 @@ coverBox.innerHTML='<div class="subpanel"><h4>Ejemplo de portada de acrílico</h
 if(back==='acrylic'){
 backBox.innerHTML='<div class="subpanel"><h4>Ejemplo de contraportada de acrílico</h4><img src="https://raw.githubusercontent.com/AliceHusni/al-design/main/portada-acrilico.png" alt="Ejemplo de contraportada de acrílico" style="width:220px;height:180px;object-fit:contain;display:block;margin:12px auto;border:1px solid #e8dfd4;"></div>';
 }
+
 if(cover==='photo'){
 coverBox.innerHTML=`<div class="subpanel"><h4>Diseño de portada fotográfica</h4><div class="choices">
 <label class="choice"><input type="radio" name="photoDesign" value="Una fotografía" checked><span>Una fotografía</span></label>
-<label class="choice"><input type="radio" name="photoDesign" value="Dos o tres fotografías"><span>Dos o tres fotografías</span></label>
-<label class="choice"><input type="radio" name="photoDesign" value="Composición / collage familiar"><span>Composición / collage familiar</span></label>
+<label class="choice"><input type="radio" name="photoDesign" value="Dos fotografías"><span>Dos fotografías</span></label>
+<label class="choice"><input type="radio" name="photoDesign" value="Tres fotografías"><span>Tres fotografías</span></label>
 <label class="choice"><input type="radio" name="photoDesign" value="Diseño especial personalizado"><span>Diseño especial personalizado</span></label>
-</div>${textField('coverTitle','¿Qué quieres que diga el título de tu portada?')}</div>`;
+</div>
+<div id="photoDesignExample"></div>
+${textField('coverTitle','¿Qué quieres que diga el título de tu portada?')}</div>`;
+
+const photoExamples={
+'Una fotografía':'https://raw.githubusercontent.com/AliceHusni/al-design/refs/heads/main/832eeb4e-1a40-4d75-bb86-3a01a571c4c4%202.JPG',
+'Dos fotografías':'https://raw.githubusercontent.com/AliceHusni/al-design/refs/heads/main/dosfotos.jpg',
+'Tres fotografías':'https://raw.githubusercontent.com/AliceHusni/al-design/refs/heads/main/tresfotos.jpg',
+'Diseño especial personalizado':'https://raw.githubusercontent.com/AliceHusni/al-design/refs/heads/main/Portada%20rosa%20con%20rostro%20difuminado.png'
+};
+
+const showPhotoExample=()=>{
+const choice=coverBox.querySelector('input[name="photoDesign"]:checked').value;
+coverBox.querySelector('#photoDesignExample').innerHTML=`<div class="subpanel"><h4>Ejemplo: ${choice}</h4><img src="${photoExamples[choice]}" alt="Ejemplo de ${choice}" style="width:220px;height:180px;object-fit:contain;display:block;margin:12px auto;border:1px solid #e8dfd4;"></div>`;
+};
+
+coverBox.querySelectorAll('input[name="photoDesign"]').forEach(input=>input.addEventListener('change',showPhotoExample));
+showPhotoExample();
+}
+
 }
 if(cover==='engrave')coverBox.innerHTML=engravePanel('cover','Portada');
 if(back==='engrave')backBox.innerHTML=engravePanel('back','Contraportada');
