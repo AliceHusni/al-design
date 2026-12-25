@@ -257,7 +257,24 @@ size.addEventListener('change',update);
 ['photos','extraSheets'].forEach(id=>document.getElementById(id).addEventListener('input',update));
 renderDetails();
 update();
-document.getElementById('continuePhotos').addEventListener('click',()=>{
+const interiorPhotos=document.getElementById('interiorPhotos');
+
+function updatePhotoCounter(){
+  const p=products[size.value];
+  const count=interiorPhotos.files.length;
+  const limit=p.base+p.free;
+
+  document.getElementById('photoCounter').textContent=
+    'Fotografías seleccionadas: '+count;
+
+  document.getElementById('photoRemaining').textContent=
+    count<=limit
+    ? 'Fotografías disponibles sin costo adicional: '+(limit-count)
+    : 'Has superado el límite incluido por '+(count-limit)+' fotografías.';
+}
+
+interiorPhotos.addEventListener('change',updatePhotoCounter);
+size.addEventListener('change',updatePhotoCounter);document.getElementById('continuePhotos').addEventListener('click',()=>{
 document.getElementById('uploadSection').style.display='block';
 document.getElementById('uploadSection').scrollIntoView({behavior:'smooth'});
 });</script>
