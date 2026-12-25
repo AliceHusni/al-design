@@ -345,7 +345,15 @@ document.getElementById('extraSheets').addEventListener('input',()=>{
   if(document.querySelector('input[name="uploadMode"]:checked').value==='sheets')renderSheets();
 });
 
-document.getElementById('continuePhotos').addEventListener('click',()=>{
+document.getElementById('addExtraPhotos').addEventListener('click',()=>{
+  const current=Number(document.getElementById('photos').value)||1;
+  const additional=Math.max(1,Number(document.getElementById('extraPhotos').value)||1);
+  document.getElementById('photos').value=current+additional;
+  update();
+  renderSheets();
+  updatePhotoCounter();
+});
+  document.getElementById('continuePhotos').addEventListener('click',()=>{
   document.getElementById('uploadSection').style.display='block';
   document.getElementById('uploadSection').scrollIntoView({behavior:'smooth'});
 });
