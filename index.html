@@ -274,7 +274,6 @@ update();
 const interiorPhotos=document.getElementById('interiorPhotos');
 
 function updatePhotoCounter(){
-  const p=products[size.value];
   const limit=Math.max(1,Number(document.getElementById('photos').value)||1);
   const mode=document.querySelector('input[name="uploadMode"]:checked').value;
   const sheetInputs=document.querySelectorAll('.sheetPhotoInput');
@@ -286,9 +285,15 @@ function updatePhotoCounter(){
     'Fotografías seleccionadas: '+count;
 
   document.getElementById('photoRemaining').textContent=
-    count<=limit
-    ? 'Fotografías disponibles sin costo adicional: '+(limit-count)
-    : 'Llegaste al límite de fotografías. Ajusta tu álbum para subir más.';
+    count<limit
+    ? 'Fotografías disponibles: '+(limit-count)
+    : count===limit
+      ? 'Llegaste al límite de fotografías.'
+      : 'Te pasaste del límite por '+(count-limit)+' fotografías.';
+
+  document.getElementById('extraPhotoOptions').style.display=
+    count>=limit?'block':'none';
+}
 }
 
 function renderSheets(){
