@@ -142,7 +142,14 @@ button,input,select{font:inherit}
       <h3>02. Tus fotografías interiores</h3>
       <p id="photoCounter">Fotografías seleccionadas: 0</p>
       <p id="photoRemaining">Fotografías disponibles: pendientes de configuración</p>
-     <div id="togetherUpload">
+     <div id="extraPhotoOptions" style="display:none;margin:18px 0;padding:18px;border:1px solid #e8dfd4;">
+  <h3>¿Quieres subir más fotografías?</h3>
+  <p class="muted">Llegaste al límite de fotografías de tu álbum. Indica cuántas más deseas agregar.</p>
+  <label for="extraPhotos">Fotografías adicionales</label>
+  <input id="extraPhotos" type="number" min="1" value="1">
+  <button class="btn" type="button" id="addExtraPhotos">Ajustar mi álbum</button>
+</div>
+      <div id="togetherUpload">
   <input type="file" id="interiorPhotos" accept="image/*" multiple>
 </div>
 
