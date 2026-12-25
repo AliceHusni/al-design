@@ -446,6 +446,8 @@ document.getElementById('addExtraPhotos').addEventListener('click',()=>{
 });
   document.getElementById('continuePhotos').addEventListener('click',()=>{
   document.getElementById('uploadSection').style.display='block';
+    document.getElementById('coverUploadFinal').style.display=selected('cover')==='photo'?'block':'none';
+document.getElementById('backUploadFinal').style.display=selected('back')==='photo'?'block':'none';
   document.getElementById('uploadSection').scrollIntoView({behavior:'smooth'});
 });
 </script>
