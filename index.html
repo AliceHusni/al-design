@@ -196,7 +196,7 @@ coverBox.querySelector('#photoExample').innerHTML=selected==='Una fotografía'?'
 coverBox.querySelectorAll('input[name="photoDesign"]').forEach(input=>input.addEventListener('change',showPhotoExample));
 showPhotoExample();
 }
-if(cover==='engrave')coverBox.innerHTML=engravePanel('cover','Portada');
+if(cover==='engrave'){coverBox.innerHTML=engravePanel('cover','Portada')+'<div class="subpanel"><h4>Ejemplo de vinipiel con grabado en caliente</h4><img src="https://raw.githubusercontent.com/AliceHusni/al-design/refs/heads/main/IMG_5648.jpg" alt="Ejemplo de vinipiel con grabado en caliente" style="width:220px;height:180px;object-fit:contain;display:block;margin:12px auto;border:1px solid #e8dfd4;"></div>';}
 if(back==='engrave')backBox.innerHTML=engravePanel('back','Contraportada');
 if(spine==='engrave'){
 spineBox.innerHTML=`<div class="subpanel"><h4>Grabado del lomo</h4><p class="muted">El grabado se realiza en caliente. El tono puede variar dependiendo del color de la vinipiel seleccionada.</p>${textField('spineText','Texto para el lomo')}${selectField('spineFont','Tipo de letra',['Normal','Cursiva'])}${selectField('spinePlace','Ubicación',['Arriba','En medio','Abajo'])}</div>`;
