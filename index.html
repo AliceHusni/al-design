@@ -144,7 +144,7 @@ document.getElementById(id).innerHTML=options[key].map((o,i)=>`<label class="cho
 renderChoices('cover','coverChoices');
 renderChoices('back','backChoices');
 renderChoices('spine','spineChoices');
-const swatches=[['Arena','#c9b79f'],['Marfil','#e9e1d4'],['Beige','#bda991'],['Taupe','#927d6b'],['Café','#654b3b'],['Chocolate','#392b25'],['Negro','#252321'],['Rosa palo','#c9a6a0'],['Azul','#536779'],['Verde olivo','#77765e'],['Gris','#8e8d89'],['Blanco','#f5f1e9']];
+const swatches=[['Negro','#29282a'],['Azul marino','#29394f'],['Gris','#858585'],['Café','#68504b'],['Rosa fuerte','#ed477b'],['Rosa claro','#e8b5b9'],['Azul turquesa','#39b9b5'],['Azul bebé','#dce8ed']];
 let selectedColor='Arena';
 document.getElementById('swatches').innerHTML=swatches.map(([name,color],i)=>`<button class="swatch" type="button" title="${name}" aria-label="${name}" aria-pressed="${i===0}" style="background:${color}" data-name="${name}"></button>`).join('');
 document.getElementById('swatches').addEventListener('click',e=>{
