@@ -281,7 +281,14 @@ function updatePhotoCounter(){
 }
 
 interiorPhotos.addEventListener('change',updatePhotoCounter);
-size.addEventListener('change',updatePhotoCounter);document.getElementById('continuePhotos').addEventListener('click',()=>{
+document.querySelectorAll('input[name="uploadMode"]').forEach(input=>{
+  input.addEventListener('change',()=>{
+    const mode=document.querySelector('input[name="uploadMode"]:checked').value;
+    document.getElementById('togetherUpload').style.display=mode==='together'?'block':'none';
+    document.getElementById('sheetUploads').style.display=mode==='sheets'?'block':'none';
+  });
+});
+  size.addEventListener('change',updatePhotoCounter);document.getElementById('continuePhotos').addEventListener('click',()=>{
 document.getElementById('uploadSection').style.display='block';
 document.getElementById('uploadSection').scrollIntoView({behavior:'smooth'});
 });</script>
