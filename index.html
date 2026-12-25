@@ -115,9 +115,38 @@ button,input,select{font:inherit}
 <button class="btn" type="button" id="continuePhotos">Continuar a subir mis fotografías →</button></div>
 </div>
 </section>
+
 <section class="wrap" id="uploadSection" style="display:none;">
-<h2>Sube tus fotografías</h2>
+  <div class="builder">
+    <div class="eyebrow">Tu álbum</div>
+    <h2>Sube tus fotografías</h2>
+    <p class="intro">Ahora puedes cargar las fotografías que formarán parte de tu álbum.</p>
+
+    <div class="step">
+      <h3>01. ¿Cómo quieres organizar tus fotografías?</h3>
+
+      <label class="choice">
+        <input type="radio" name="uploadMode" value="together">
+        <span>Todas juntas</span>
+      </label>
+      <p class="fine">Si subes todas las fotografías juntas, no se respetará un orden específico dentro del álbum.</p>
+
+      <label class="choice">
+        <input type="radio" name="uploadMode" value="sheets">
+        <span>Organizadas por hoja</span>
+      </label>
+      <p class="fine">Podrás elegir qué fotografías van en cada hoja y dejar hojas vacías si lo deseas.</p>
+    </div>
+
+    <div class="step">
+      <h3>02. Tus fotografías interiores</h3>
+      <p id="photoCounter">Fotografías seleccionadas: 0</p>
+      <p id="photoRemaining">Fotografías disponibles: pendientes de configuración</p>
+      <input type="file" id="interiorPhotos" accept="image/*" multiple>
+    </div>
+  </div>
 </section>
+
 <footer class="footer">AL DESIGN · FROM MOMENTS TO MEMORIES</footer>
 <script>
 const products={
