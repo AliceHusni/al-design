@@ -268,7 +268,7 @@ const interiorPhotos=document.getElementById('interiorPhotos');
 
 function updatePhotoCounter(){
   const p=products[size.value];
-  const limit=p.base+p.free;
+  const limit=Math.max(1,Number(document.getElementById('photos').value)||1);
   const mode=document.querySelector('input[name="uploadMode"]:checked').value;
   const sheetInputs=document.querySelectorAll('.sheetPhotoInput');
   let count=mode==='sheets'
