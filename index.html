@@ -268,8 +268,12 @@ const interiorPhotos=document.getElementById('interiorPhotos');
 
 function updatePhotoCounter(){
   const p=products[size.value];
-  const count=interiorPhotos.files.length;
   const limit=p.base+p.free;
+  const mode=document.querySelector('input[name="uploadMode"]:checked').value;
+  const sheetInputs=document.querySelectorAll('.sheetPhotoInput');
+  let count=mode==='sheets'
+    ? Array.from(sheetInputs).reduce((sum,input)=>sum+input.files.length,0)
+    : interiorPhotos.files.length;
 
   document.getElementById('photoCounter').textContent=
     'Fotografías seleccionadas: '+count;
@@ -277,16 +281,66 @@ function updatePhotoCounter(){
   document.getElementById('photoRemaining').textContent=
     count<=limit
     ? 'Fotografías disponibles sin costo adicional: '+(limit-count)
-    : 'Has superado el límite incluido por '+(count-limit)+' fotografías.';
+    : 'Llegaste al límite de fotografías. Ajusta tu álbum para subir más.';
+}
+
+function renderSheets(){
+  const p=products[size.value];
+  const photos=Math.max(1,Number(document.getElementById('photos').value)||1);
+  const extra=Math.max(0,Number(document.getElementById('extraSheets').value)||0);
+  const automatic=Math.ceil(Math.max(0,photos-(p.base+p.free))/p.per);
+  const totalSheets=15+automatic+extra;
+  const container=document.getElementById('sheetsContainer');
+
+  container.innerHTML='';
+
+  for(let i=1;i<=totalSheets;i++){
+    const card=document.createElement('div');
+    card.className='subpanel';
+    card.style.margin='12px 0';
+    card.style.padding='18px';
+    card.innerHTML=
+      '<h4>Hoja '+i+'</h4>'+
+      '<p class="muted">Puedes subir hasta '+p.per+' fotografías en esta hoja.</p>'+
+      '<input class="sheetPhotoInput" type="file" accept="image/*" multiple>';
+    container.appendChild(card);
+  }
+
+  container.querySelectorAll('.sheetPhotoInput').forEach(input=>{
+    input.addEventListener('change',updatePhotoCounter);
+  });
+
+  updatePhotoCounter();
 }
 
 interiorPhotos.addEventListener('change',updatePhotoCounter);
+
 document.querySelectorAll('input[name="uploadMode"]').forEach(input=>{
   input.addEventListener('change',()=>{
     const mode=document.querySelector('input[name="uploadMode"]:checked').value;
     document.getElementById('togetherUpload').style.display=mode==='together'?'block':'none';
     document.getElementById('sheetUploads').style.display=mode==='sheets'?'block':'none';
+    if(mode==='sheets')renderSheets();
+    else updatePhotoCounter();
   });
+});
+
+size.addEventListener('change',()=>{
+  updatePhotoCounter();
+  if(document.querySelector('input[name="uploadMode"]:checked').value==='sheets')renderSheets();
+});
+
+document.getElementById('photos').addEventListener('input',()=>{
+  if(document.querySelector('input[name="uploadMode"]:checked').value==='sheets')renderSheets();
+});
+
+document.getElementById('extraSheets').addEventListener('input',()=>{
+  if(document.querySelector('input[name="uploadMode"]:checked').value==='sheets')renderSheets();
+});
+
+document.getElementById('continuePhotos').addEventListener('click',()=>{
+  document.getElementById('uploadSection').style.display='block';
+  document.getElementById('uploadSection').scrollIntoView({behavior:'smooth'});
 });
   size.addEventListener('change',updatePhotoCounter);document.getElementById('continuePhotos').addEventListener('click',()=>{
 document.getElementById('uploadSection').style.display='block';
