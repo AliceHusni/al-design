@@ -227,6 +227,9 @@ size.addEventListener('change',update);
 ['photos','extraSheets'].forEach(id=>document.getElementById(id).addEventListener('input',update));
 renderDetails();
 update();
-</script>
+document.getElementById('continuePhotos').addEventListener('click',()=>{
+document.getElementById('uploadSection').style.display='block';
+document.getElementById('uploadSection').scrollIntoView({behavior:'smooth'});
+});</script>
 </body>
 </html>
