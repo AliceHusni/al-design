@@ -273,12 +273,14 @@ renderDetails();
 update();
 const interiorPhotos=document.getElementById('interiorPhotos');
 
+
 function updatePhotoCounter(){
   const limit=Math.max(1,Number(document.getElementById('photos').value)||1);
   const mode=document.querySelector('input[name="uploadMode"]:checked').value;
   const sheetInputs=document.querySelectorAll('.sheetPhotoInput');
-  let count=mode==='sheets'
-    ? Array.from(sheetInputs).reduce((sum,input)=>sum+input.files.length,0)
+
+  const count=mode==='sheets'
+    ? Array.from(sheetInputs).reduce((sum,input)=>sum+(input._selectedFiles||[]).length,0)
     : interiorPhotos.files.length;
 
   document.getElementById('photoCounter').textContent=
@@ -286,13 +288,56 @@ function updatePhotoCounter(){
 
   document.getElementById('photoRemaining').textContent=
     count<limit
-    ? 'Fotografías disponibles: '+(limit-count)
-    : count===limit
-      ? 'Llegaste al límite de fotografías.'
-      : 'Te pasaste del límite por '+(count-limit)+' fotografías.';
+      ? 'Fotografías disponibles: '+(limit-count)
+      : count===limit
+        ? 'Llegaste al límite de fotografías.'
+        : 'Te pasaste del límite por '+(count-limit)+' fotografías.';
 
   document.getElementById('extraPhotoOptions').style.display=
     count>=limit?'block':'none';
+}
+
+function renderSheetThumbs(card){
+  const area=card.querySelector('.photoThumbs');
+
+  area.querySelectorAll('[data-preview-url]').forEach(item=>{
+    URL.revokeObjectURL(item.dataset.previewUrl);
+  });
+
+  area.innerHTML='';
+
+  (card._selectedFiles||[]).forEach((file,index)=>{
+    const url=URL.createObjectURL(file);
+    const thumb=document.createElement('div');
+
+    thumb.style.cssText='position:relative;width:65px;height:65px;';
+
+    const img=document.createElement('img');
+    img.src=url;
+    img.alt='Fotografía '+(index+1);
+    img.style.cssText='width:65px;height:65px;object-fit:cover;border-radius:5px;';
+
+    const remove=document.createElement('button');
+    remove.type='button';
+    remove.textContent='×';
+    remove.style.cssText='position:absolute;top:-7px;right:-7px;background:#8b514b;color:white;border:0;border-radius:50%;width:21px;height:21px;cursor:pointer;font-size:16px;';
+
+    thumb.dataset.previewUrl=url;
+    thumb.appendChild(img);
+    thumb.appendChild(remove);
+    area.appendChild(thumb);
+
+    remove.addEventListener('click',()=>{
+      card._selectedFiles.splice(index,1);
+
+      const dt=new DataTransfer();
+      card._selectedFiles.forEach(f=>dt.items.add(f));
+      card.querySelector('.sheetPhotoInput').files=dt.files;
+
+      renderSheetThumbs(card);
+      updatePhotoCounter();
+    });
+  });
 }
 
 function renderSheets(){
@@ -306,15 +351,33 @@ function renderSheets(){
   while(container.children.length<totalSheets){
     const i=container.children.length+1;
     const card=document.createElement('div');
+
     card.className='subpanel';
     card.style.margin='12px 0';
     card.style.padding='18px';
+    card._selectedFiles=[];
+
     card.innerHTML=
       '<h4>Hoja '+i+'</h4>'+
-      '<p class="muted">Sube aquí todas las fotografías que quieras para esta hoja.</p>'+
-      '<input class="sheetPhotoInput" type="file" accept="image/*" multiple>';
+      '<p class="muted">Sube aquí las fotografías que quieras para esta hoja.</p>'+
+      '<input class="sheetPhotoInput" type="file" accept="image/*" multiple>'+
+      '<div class="photoThumbs" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;"></div>';
+
     container.appendChild(card);
-    card.querySelector('.sheetPhotoInput').addEventListener('change',updatePhotoCounter);
+
+    const input=card.querySelector('.sheetPhotoInput');
+
+    input.addEventListener('change',()=>{
+      const newFiles=Array.from(input.files);
+      card._selectedFiles=card._selectedFiles.concat(newFiles);
+
+      const dt=new DataTransfer();
+      card._selectedFiles.forEach(file=>dt.items.add(file));
+      input.files=dt.files;
+
+      renderSheetThumbs(card);
+      updatePhotoCounter();
+    });
   }
 
   updatePhotoCounter();
