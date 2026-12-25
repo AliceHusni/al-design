@@ -248,19 +248,61 @@ preview.appendChild(remove);
 }
 });
 }
-  if(cover==='photo'){
-coverBox.innerHTML=`<div class="subpanel"><h4>Diseño de portada fotográfica</h4><div class="choices">
+ if(cover==='photo'){
+coverBox.innerHTML=`
+<div class="subpanel">
+<h4>Diseño de portada fotográfica</h4>
+<div class="choices">
 <label class="choice"><input type="radio" name="photoDesign" value="Una fotografía" checked><span>Una fotografía</span></label>
 <label class="choice"><input type="radio" name="photoDesign" value="Dos fotografías"><span>Dos fotografías</span></label>
 <label class="choice"><input type="radio" name="photoDesign" value="Tres fotografías"><span>Tres fotografías</span></label>
 <label class="choice"><input type="radio" name="photoDesign" value="Diseño especial personalizado"><span>Diseño especial personalizado</span></label>
-</div><div id="photoExample"></div>${textField('coverTitle','¿Qué quieres que diga el título de tu portada?')}</div>`;
-  const showPhotoExample=()=>{
-const selected=coverBox.querySelector('input[name="photoDesign"]:checked').value;
-coverBox.querySelector('#photoExample').innerHTML=selected==='Una fotografía'?'<img src="https://raw.githubusercontent.com/AliceHusni/al-design/refs/heads/main/832eeb4e-1a40-4d75-bb86-3a01a571c4c4%202.JPG" alt="Una fotografía" style="width:220px;height:180px;object-fit:contain;display:block;margin:12px auto;border:1px solid #e8dfd4;">':selected==='Dos fotografías'?'<img src="https://raw.githubusercontent.com/AliceHusni/al-design/refs/heads/main/dosfotos.jpg" alt="Dos fotografías" style="width:220px;height:180px;object-fit:contain;display:block;margin:12px auto;border:1px solid #e8dfd4;">':selected==='Tres fotografías'?'<img src="https://raw.githubusercontent.com/AliceHusni/al-design/refs/heads/main/tresfotos.jpg" alt="Tres fotografías" style="width:220px;height:180px;object-fit:contain;display:block;margin:12px auto;border:1px solid #e8dfd4;">':selected==='Diseño especial personalizado'?'<img src="https://raw.githubusercontent.com/AliceHusni/al-design/refs/heads/main/Portada%20rosa%20con%20rostro%20difuminado.png" alt="Diseño especial personalizado" style="width:220px;height:180px;object-fit:contain;display:block;margin:12px auto;border:1px solid #e8dfd4;">':'';
+</div>
+<div id="photoExample"></div>
+${textField('coverTitle','¿Qué quieres que diga el título de tu portada?')}
+<h4>Sube las fotografías de tu portada</h4>
+<p class="muted">Puedes eliminar cualquier foto antes de continuar.</p>
+<input type="file" id="coverPhotoFiles" accept="image/*" multiple>
+<div id="coverPhotoPreview" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px"></div>
+</div>`;
+
+const photoInput=document.getElementById('coverPhotoFiles');
+const preview=document.getElementById('coverPhotoPreview');
+
+function showCoverPhotos(){
+preview.innerHTML='';
+Array.from(photoInput.files).forEach((file,index)=>{
+const item=document.createElement('div');
+item.style.cssText='width:85px;text-align:center';
+const img=document.createElement('img');
+img.src=URL.createObjectURL(file);
+img.style.cssText='width:65px;height:65px;object-fit:cover;border-radius:5px';
+const remove=document.createElement('button');
+remove.type='button';
+remove.textContent='Eliminar';
+remove.onclick=()=>{
+const transfer=new DataTransfer();
+Array.from(photoInput.files).forEach((f,i)=>{
+if(i!==index)transfer.items.add(f);
+});
+photoInput.files=transfer.files;
+showCoverPhotos();
 };
-coverBox.querySelectorAll('input[name="photoDesign"]').forEach(input=>input.addEventListener('change',showPhotoExample));
-showPhotoExample();
+item.appendChild(img);
+item.appendChild(remove);
+preview.appendChild(item);
+});
+}
+
+photoInput.addEventListener('change',()=>{
+const design=coverBox.querySelector('input[name="photoDesign"]:checked').value;
+const max=design==='Una fotografía'?1:design==='Dos fotografías'?2:design==='Tres fotografías'?3:10;
+if(photoInput.files.length>max){
+alert('Este diseño permite seleccionar hasta '+max+' fotografías.');
+photoInput.value='';
+}
+showCoverPhotos();
+});
 }
 if(cover==='engrave'){coverBox.innerHTML=engravePanel('cover','Portada')+'<div class="subpanel"><h4>Ejemplo de vinipiel con grabado en caliente</h4><img src="https://raw.githubusercontent.com/AliceHusni/al-design/refs/heads/main/IMG_5648.jpg" alt="Ejemplo de vinipiel con grabado en caliente" style="width:220px;height:180px;object-fit:contain;display:block;margin:12px auto;border:1px solid #e8dfd4;"></div>';}
 if(back==='engrave')backBox.innerHTML=engravePanel('back','Contraportada');
