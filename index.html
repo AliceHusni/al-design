@@ -225,7 +225,30 @@ coverBox.innerHTML='<div class="subpanel"><h4>Ejemplo de portada de acrílico</h
 if(back==='acrylic'){
 backBox.innerHTML='<div class="subpanel"><h4>Ejemplo de contraportada de acrílico</h4><img src="https://raw.githubusercontent.com/AliceHusni/al-design/main/portada-acrilico.png" alt="Ejemplo de contraportada de acrílico" style="width:220px;height:180px;object-fit:contain;display:block;margin:12px auto;border:1px solid #e8dfd4;"></div>';
 }
-if(cover==='photo'){
+if(back==='photo'){
+backBox.innerHTML='<div class="subpanel"><h4>Fotografía para la contraportada</h4><p class="muted">Sube la imagen que quieres utilizar.</p><input type="file" id="backPhotoFile" accept="image/*"><div id="backPhotoPreview"></div></div>';
+const backInput=document.getElementById('backPhotoFile');
+backInput.addEventListener('change',()=>{
+const file=backInput.files[0];
+const preview=document.getElementById('backPhotoPreview');
+preview.innerHTML='';
+if(file){
+const img=document.createElement('img');
+img.src=URL.createObjectURL(file);
+img.style.cssText='width:75px;height:75px;object-fit:cover;margin:10px;';
+const remove=document.createElement('button');
+remove.type='button';
+remove.textContent='Eliminar foto';
+remove.onclick=()=>{
+backInput.value='';
+preview.innerHTML='';
+};
+preview.appendChild(img);
+preview.appendChild(remove);
+}
+});
+}
+  if(cover==='photo'){
 coverBox.innerHTML=`<div class="subpanel"><h4>Diseño de portada fotográfica</h4><div class="choices">
 <label class="choice"><input type="radio" name="photoDesign" value="Una fotografía" checked><span>Una fotografía</span></label>
 <label class="choice"><input type="radio" name="photoDesign" value="Dos fotografías"><span>Dos fotografías</span></label>
