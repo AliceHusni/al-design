@@ -411,7 +411,40 @@ function renderSheets(){
   updatePhotoCounter();
 }
 
-interiorPhotos.addEventListener('change',updatePhotoCounter);
+function enablePhotoRemoval(inputId,previewId){
+  const input=document.getElementById(inputId);
+  const preview=document.getElementById(previewId);
+
+  input.addEventListener('change',()=>{
+    preview.innerHTML='';
+    Array.from(input.files).forEach((file,index)=>{
+      const item=document.createElement('div');
+      item.style.display='inline-block';
+      item.style.margin='10px';
+      const img=document.createElement('img');
+      img.src=URL.createObjectURL(file);
+      img.style.cssText='width:85px;height:85px;object-fit:cover;display:block;';
+      const remove=document.createElement('button');
+      remove.type='button';
+      remove.textContent='Eliminar';
+      remove.onclick=()=>{
+        const transfer=new DataTransfer();
+        Array.from(input.files).forEach((f,i)=>{
+          if(i!==index) transfer.items.add(f);
+        });
+        input.files=transfer.files;
+        input.dispatchEvent(new Event('change'));
+      };
+      item.appendChild(img);
+      item.appendChild(remove);
+      preview.appendChild(item);
+    });
+  });
+}
+
+enablePhotoRemoval('coverFinalFiles','coverFinalPreview');
+enablePhotoRemoval('backFinalFiles','backFinalPreview');
+  interiorPhotos.addEventListener('change',updatePhotoCounter);
 
 document.querySelectorAll('input[name="uploadMode"]').forEach(input=>{
   input.addEventListener('change',()=>{
