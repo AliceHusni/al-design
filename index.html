@@ -188,7 +188,13 @@ coverBox.innerHTML=`<div class="subpanel"><h4>Diseño de portada fotográfica</h
 <label class="choice"><input type="radio" name="photoDesign" value="Dos o tres fotografías"><span>Dos o tres fotografías</span></label>
 <label class="choice"><input type="radio" name="photoDesign" value="Composición / collage familiar"><span>Composición / collage familiar</span></label>
 <label class="choice"><input type="radio" name="photoDesign" value="Diseño especial personalizado"><span>Diseño especial personalizado</span></label>
-</div>${textField('coverTitle','¿Qué quieres que diga el título de tu portada?')}</div>`;
+</div><div id="photoExample"></div>${textField('coverTitle','¿Qué quieres que diga el título de tu portada?')}</div>`;
+  const showPhotoExample=()=>{
+const selected=coverBox.querySelector('input[name="photoDesign"]:checked').value;
+coverBox.querySelector('#photoExample').innerHTML=selected==='Una fotografía'?'<img src="https://raw.githubusercontent.com/AliceHusni/al-design/refs/heads/main/832eeb4e-1a40-4d75-bb86-3a01a571c4c4%202.JPG" alt="Ejemplo de portada con una fotografía" style="width:220px;height:180px;object-fit:contain;display:block;margin:12px auto;border:1px solid #e8dfd4;">':'';
+};
+coverBox.querySelectorAll('input[name="photoDesign"]').forEach(input=>input.addEventListener('change',showPhotoExample));
+showPhotoExample();
 }
 if(cover==='engrave')coverBox.innerHTML=engravePanel('cover','Portada');
 if(back==='engrave')backBox.innerHTML=engravePanel('back','Contraportada');
