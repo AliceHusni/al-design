@@ -426,7 +426,9 @@ function enablePhotoRemoval(inputId,previewId){
       img.style.cssText='width:85px;height:85px;object-fit:cover;display:block;';
       const remove=document.createElement('button');
       remove.type='button';
-      remove.textContent='Eliminar';
+      remove.textContent='×';
+remove.style.cssText='position:absolute;top:-10px;right:-10px;width:30px;height:30px;border:0;border-radius:50%;background:#9b625f;color:white;font-size:24px;line-height:25px;cursor:pointer;';
+item.style.position='relative';
       remove.onclick=()=>{
         const transfer=new DataTransfer();
         Array.from(input.files).forEach((f,i)=>{
