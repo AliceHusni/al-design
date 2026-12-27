@@ -490,6 +490,11 @@ document.getElementById('addExtraPhotos').addEventListener('click',()=>{
 document.getElementById('backUploadFinal').style.display=selected('back')==='photo'?'block':'none';
   document.getElementById('uploadSection').scrollIntoView({behavior:'smooth'});
 });
+document.getElementById('reviewOrderButton').addEventListener('click',()=>{
+  document.getElementById('uploadSection').style.display='none';
+  document.getElementById('reviewSection').style.display='block';
+  document.getElementById('reviewSection').scrollIntoView({behavior:'smooth'});
+});
 </script>
 <section class="wrap" id="reviewSection" style="display:none;">
   <div class="builder">
