@@ -486,5 +486,71 @@ document.getElementById('backUploadFinal').style.display=selected('back')==='pho
   document.getElementById('uploadSection').scrollIntoView({behavior:'smooth'});
 });
 </script>
+<section class="wrap" id="reviewSection" style="display:none;">
+  <div class="builder">
+    <div class="eyebrow">AL DESIGN</div>
+    <h2>Revisa tu pedido</h2>
+    <p class="intro">Ya casi terminamos. Déjanos tus datos para preparar tu álbum.</p>
+
+    <div class="step">
+      <h3>01. Tus datos</h3>
+
+      <div class="field">
+        <label for="clientName">Nombre completo</label>
+        <input id="clientName" type="text" placeholder="Tu nombre completo">
+      </div>
+
+      <div class="field">
+        <label for="clientPhone">Teléfono / WhatsApp</label>
+        <input id="clientPhone" type="tel" placeholder="Tu teléfono">
+      </div>
+
+      <div class="field">
+        <label for="clientEmail">Correo electrónico</label>
+        <input id="clientEmail" type="email" placeholder="Tu correo">
+      </div>
+    </div>
+
+    <div class="step">
+      <h3>02. Dirección de entrega</h3>
+
+      <div class="field">
+        <label for="clientStreet">Calle y número</label>
+        <input id="clientStreet" type="text">
+      </div>
+
+      <div class="field">
+        <label for="clientColony">Colonia</label>
+        <input id="clientColony" type="text">
+      </div>
+
+      <div class="field">
+        <label for="clientZip">Código postal</label>
+        <input id="clientZip" type="text">
+      </div>
+
+      <div class="field">
+        <label for="clientCity">Ciudad</label>
+        <input id="clientCity" type="text">
+      </div>
+
+      <div class="field">
+        <label for="clientState">Estado</label>
+        <input id="clientState" type="text">
+      </div>
+
+      <div class="field">
+        <label for="clientReferences">Referencias de entrega</label>
+        <textarea id="clientReferences"></textarea>
+      </div>
+    </div>
+
+    <div class="step">
+      <h3>03. Código de descuento</h3>
+      <input id="discountCode" type="text" placeholder="Si tienes un código, escríbelo aquí">
+      <p class="fine">Los descuentos estarán disponibles próximamente.</p>
+    </div>
+  </div>
+</section>
 </body>
 </html>
