@@ -315,6 +315,7 @@ if(reviewLines){
 }
 }
 size.addEventListener('change',update);
+  document.getElementById('discountCode').addEventListener('input',update);
 ['photos','extraSheets'].forEach(id=>document.getElementById(id).addEventListener('input',update));
 renderDetails();
 update();
