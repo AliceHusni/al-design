@@ -560,6 +560,16 @@ document.getElementById('reviewOrderButton').addEventListener('click',()=>{
       <input id="discountCode" type="text" placeholder="Si tienes un código, escríbelo aquí">
       <p class="fine">Los descuentos estarán disponibles próximamente.</p>
     </div>
+ <div class="step" id="orderSummary" style="margin-top:30px;padding:25px;background:#f3eee7;">
+  <h3>04. Resumen de tu álbum</h3>
+  <div id="reviewSummaryLines"></div>
+  <hr>
+  <div style="display:flex;justify-content:space-between;align-items:center;">
+    <h2>Total de tu pedido</h2>
+    <h2 id="reviewTotal">$0</h2>
+  </div>
+  <p id="reviewDiscountNote" class="fine"></p>
+</div>
   </div>
 </section>
 </body>
