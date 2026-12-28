@@ -302,6 +302,14 @@ const enteredCode=document.getElementById('discountCode').value.trim().toUpperCa
 const promoRate=promoCodes[enteredCode]||0;
 const discountRate=Math.max(eligible?0.10:0,promoRate);
 const discount=subtotal*discountRate;
+    const discountStatus=document.getElementById('discountStatus');
+if(enteredCode){
+  discountStatus.textContent=promoRate
+    ? '¡Código aplicado! '+Math.round(promoRate*100)+'% de descuento.'
+    : 'Código no válido. Revisa que esté escrito correctamente.';
+}else{
+  discountStatus.textContent='Introduce tu código personal para obtener tu descuento.';
+}
 const total=subtotal-discount;
 document.getElementById('capacityNote').textContent=`Este tamaño incluye ${p.base} fotografías base y ${p.free} fotografías adicionales sin costo (máximo ${p.base+p.free}) dentro de las 15 hojas. Capacidad de referencia: ${p.per} fotografías por hoja.`;
 document.getElementById('discountNote').innerHTML=p.discount===null?'Este tamaño no participa en el descuento del 10%.':`Descuento del 10% ${eligible?'<span class="pill">Aplicado</span>':'<span class="pill">No aplica</span>'}: disponible con hasta ${p.discount} fotografías. Se calcula sobre el subtotal completo.`;
