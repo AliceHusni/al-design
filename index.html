@@ -279,7 +279,13 @@ spineBox.innerHTML=`<div class="subpanel"><h4>Grabado del lomo</h4><p class="mut
 }
 }
 ['cover','back','spine'].forEach(k=>document.getElementById(k+'Choices').addEventListener('change',()=>{renderDetails();update();}));
-function update(){
+const promoCodes={
+  'ALICE10':0.10,
+  'CLIENTE15':0.15,
+  'VIP20':0.20
+};
+let promoRate=0;
+  function update(){
 const p=products[size.value];
 const photos=Math.max(1,Math.floor(Number(document.getElementById('photos').value)||1));
 const vol=Math.max(0,Math.floor(Number(document.getElementById('extraSheets').value)||0));
