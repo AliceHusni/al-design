@@ -299,8 +299,12 @@ document.getElementById('discountNote').innerHTML=p.discount===null?'Este tamañ
 const rows=[['Álbum '+size.value+' pulgadas',p.price],['Hojas adicionales automáticas ('+automatic+')',automatic*p.sheet],['Hojas adicionales voluntarias ('+vol+')',vol*p.sheet],['Acabados seleccionados',extras]];
 document.getElementById('summaryLines').innerHTML=rows.filter(r=>r[1]!==0||r[0].startsWith('Álbum')).map(r=>`<div class="line"><span>${r[0]}</span><span>${fmt(r[1])}</span></div>`).join('')+(eligible?`<div class="line discount"><span>Descuento 10%</span><span>−${fmt(discount)}</span></div>`:'');
 document.getElementById('total').textContent=fmt(total);
-document.getElementById('reviewSummaryLines').innerHTML=document.getElementById('summaryLines').innerHTML;
-document.getElementById('reviewTotal').textContent=fmt(total);}
+const reviewLines=document.getElementById('reviewSummaryLines');
+if(reviewLines){
+  reviewLines.innerHTML=document.getElementById('summaryLines').innerHTML;
+  document.getElementById('reviewTotal').textContent=fmt(total);
+}
+}
 size.addEventListener('change',update);
 ['photos','extraSheets'].forEach(id=>document.getElementById(id).addEventListener('input',update));
 renderDetails();
