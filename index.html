@@ -62,7 +62,20 @@ button,input,select{font:inherit}
 </style>
 </head>
 <body>
-<header class="top">
+<section id="inicio" style="width:100%;max-width:1500px;margin:0 auto 45px;position:relative;">
+  <img
+    src="https://raw.githubusercontent.com/AliceHusni/al-design/refs/heads/main/portada-al-design.webp"
+    alt="AL Design - From Moments to Memories"
+    style="width:100%;height:auto;display:block;"
+  >
+  <button
+    type="button"
+    onclick="document.getElementById('configurador').scrollIntoView({behavior:'smooth'})"
+    aria-label="Crear mi álbum"
+    style="position:absolute;left:35%;top:78%;width:30%;height:17%;opacity:0;cursor:pointer;border:0;background:transparent;"
+  ></button>
+</section> 
+  <header class="top">
 <div class="wrap brand">
 <img src="https://raw.githubusercontent.com/AliceHusni/al-design/refs/heads/main/Logotipo%20AL%20Design%20en%20Marro%CC%81n.png" alt="AL Design" style="width:220px;height:auto;display:block;margin:auto;">
 </div>
@@ -83,19 +96,7 @@ button,input,select{font:inherit}
 <div class="catalog" id="catalog"></div>
 <p class="fine" style="text-align:center">Precios expresados en pesos mexicanos (MXN).</p>
 </section>
-<section id="inicio" style="width:100%;max-width:1500px;margin:0 auto 45px;position:relative;">
-  <img
-    src="https://raw.githubusercontent.com/AliceHusni/al-design/refs/heads/main/portada-al-design.webp"
-    alt="AL Design - From Moments to Memories"
-    style="width:100%;height:auto;display:block;"
-  >
-  <button
-    type="button"
-    onclick="document.getElementById('configurador').scrollIntoView({behavior:'smooth'})"
-    aria-label="Crear mi álbum"
-    style="position:absolute;left:35%;top:78%;width:30%;height:17%;opacity:0;cursor:pointer;border:0;background:transparent;"
-  ></button>
-</section>
+
   <section class="wrap" id="configurador">
 <div class="builder">
 <div class="eyebrow">Tu proyecto</div>
