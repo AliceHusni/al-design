@@ -398,7 +398,24 @@ const i=container.children.length+1;
 const card=document.createElement('div');
 card.className='subpanel';card.style.margin='12px 0';card.style.padding='18px';card._selectedFiles=[];
 card.innerHTML='<h4>Hoja '+i+'</h4><p class="muted">Sube aquí las fotografías que quieras para esta hoja.</p><input class="sheetPhotoInput" type="file" accept="image/*" multiple><div class="photoThumbs" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;"></div>';
-container.appendChild(card);
+card.insertAdjacentHTML('beforeend', `
+  <div style="margin-top:18px;padding-top:14px;border-top:1px solid #e8dfd5;">
+    <label style="display:block;font-weight:600;margin-bottom:7px;">
+      Comentarios para esta hoja
+    </label>
+    <p style="font-size:13px;color:#887b70;margin:0 0 9px;">
+      Cuéntanos cómo te gustaría diseñar esta hoja: ubicaciones, frases,
+      fotografías más grandes o cualquier detalle especial.
+    </p>
+    <textarea
+      class="sheetCommentInput"
+      placeholder="Escribe aquí tus indicaciones para esta hoja..."
+      rows="3"
+      style="width:100%;box-sizing:border-box;padding:12px;border:1px solid #ddd2c6;border-radius:8px;font:inherit;resize:vertical;"
+    ></textarea>
+  </div>
+`);
+  container.appendChild(card);
 const input=card.querySelector('.sheetPhotoInput');
 input.addEventListener('change',()=>{
 const newFiles=Array.from(input.files);
