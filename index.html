@@ -26,10 +26,24 @@ button,input,select{font:inherit}
 .section-head h2{font:normal 34px Georgia,serif;margin:7px 0}
 .section-head p{color:var(--muted);font-size:14px}
 .catalog{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:14px}
-.size-card{background:var(--paper);border:1px solid var(--line);padding:23px 18px;text-align:center}
+.size-card{background:var(--paper);border:1px solid var(--line);padding:23px 18px;text-align:center;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease}
+.size-card:hover,.size-card:focus-visible{transform:translateY(-3px);box-shadow:0 8px 24px rgba(73,59,50,.12);outline:2px solid var(--gold);outline-offset:2px}
 .size-card h3{font:normal 25px Georgia,serif;margin:0 0 9px}
 .price{font:normal 24px Georgia,serif}
 .size-card p{font-size:12px;color:var(--muted);margin:8px 0 0}
+.gallery-hint{color:#98734d!important;font-size:13px!important;margin-top:13px!important}
+.gallery-overlay{position:fixed;inset:0;z-index:9999;overflow-y:auto;padding:34px 22px 45px;background:rgba(35,25,18,.94);color:#fff;text-align:center}
+.gallery-overlay h2{font:normal clamp(27px,4vw,38px) Georgia,serif;margin:8px 55px 5px}
+.gallery-overlay>p{margin:0 0 25px;color:#f0e8df}
+.gallery-close{position:fixed;top:14px;right:16px;z-index:2;border:0;border-radius:2px;background:#fff;color:#382719;padding:11px 16px;cursor:pointer}
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px;max-width:1200px;margin:24px auto 0}
+.gallery-grid video{display:block;width:100%;max-height:65vh;aspect-ratio:16/9;object-fit:contain;background:#090807;border-radius:9px}
+.gallery-empty{max-width:600px;margin:30px auto;padding:24px;border:1px solid rgba(255,255,255,.3);border-radius:8px}
+@media(max-width:600px){
+.gallery-overlay{padding:65px 14px 28px}
+.gallery-grid{grid-template-columns:1fr;gap:14px}
+.gallery-grid video{max-height:55vh}
+}
 .builder{background:var(--paper);border:1px solid var(--line);padding:clamp(18px,4vw,38px);margin:30px auto 70px;max-width:900px}
 .builder h2{font:normal 32px Georgia,serif;margin:0 0 6px}
 .intro,.muted{color:var(--muted);font-size:13px}
@@ -58,17 +72,17 @@ button,input,select{font:inherit}
 .fine{font-size:11px;color:var(--muted);margin-top:12px}
 .footer{text-align:center;padding:30px 0 45px;color:var(--muted);font-size:11px;letter-spacing:1px}
 .pill{background:#eee7de;padding:4px 8px;font-size:10px}
-@media(max-width:600px){.wrap{padding:0 16px}.hero{padding:50px 0 42px}.builder{padding:18px}.total{font-size:21px}}
+@media(max-width:600px){
+.wrap{padding:0 16px}
+.hero{padding:50px 0 42px}
+.builder{padding:18px}
+.total{font-size:21px}
+}
 </style>
 </head>
 <body>
 <section id="inicio" style="width:100%;max-width:1500px;margin:0 auto 0;position:relative;">
-  <img
-    src="https://raw.githubusercontent.com/AliceHusni/al-design/refs/heads/main/portada-al-design.webp"
-    alt="AL Design - From Moments to Memories"
-    style="width:100%;height:auto;display:block;"
-  >
- 
+<img src="https://raw.githubusercontent.com/AliceHusni/al-design/refs/heads/main/portada-al-design.webp" alt="AL Design - From Moments to Memories" style="width:100%;height:auto;display:block;">
 </section>
 <main>
 <section class="section wrap">
@@ -79,15 +93,14 @@ button,input,select{font:inherit}
 </div>
 <div class="catalog" id="catalog"></div>
 <p class="fine" style="text-align:center">Precios expresados en pesos mexicanos (MXN).</p>
-  <div class="hero wrap" style="text-align:center;padding:55px 20px;">
-  <div class="eyebrow">Álbumes personalizados</div>
-  <h1>Historias que merecen<br>quedarse para siempre.</h1>
-  <p>Diseñamos álbumes para conservar tus momentos más especiales. Elige el tamaño, número de fotografías y acabados para cotizar tu álbum.</p>
-  <a class="btn" href="#configurador">CREAR MI ÁLBUM →</a>
+<div class="hero wrap" style="text-align:center;padding:55px 20px;">
+<div class="eyebrow">Álbumes personalizados</div>
+<h1>Historias que merecen<br>quedarse para siempre.</h1>
+<p>Diseñamos álbumes para conservar tus momentos más especiales. Elige el tamaño, número de fotografías y acabados para cotizar tu álbum.</p>
+<a class="btn" href="#configurador">CREAR MI ÁLBUM →</a>
 </div>
 </section>
-
-  <section class="wrap" id="configurador">
+<section class="wrap" id="configurador">
 <div class="builder">
 <div class="eyebrow">Tu proyecto</div>
 <h2>Configura tu álbum</h2>
@@ -120,7 +133,6 @@ button,input,select{font:inherit}
 </div>
 </div>
 </section>
-
 <section class="wrap" id="uploadSection" style="display:none;">
 <div class="builder">
 <div class="eyebrow">Tu álbum</div>
@@ -165,7 +177,6 @@ button,input,select{font:inherit}
 </div>
 </div>
 </section>
-
 <section class="wrap" id="reviewSection" style="display:none;">
 <div class="builder">
 <div class="eyebrow">AL DESIGN</div>
@@ -203,299 +214,500 @@ button,input,select{font:inherit}
 </div>
 </div>
 </section>
-
 <footer class="footer">AL DESIGN · FROM MOMENTS TO MEMORIES</footer>
-
 <script>
-const products={
-'6':{price:1900,base:60,free:10,per:8,sheet:150,discount:null},
-'8':{price:2800,base:100,free:20,per:15,sheet:150,discount:50},
-'10':{price:3300,base:130,free:30,per:20,sheet:200,discount:65},
-'12':{price:4000,base:150,free:30,per:20,sheet:200,discount:75},
-'14':{price:4900,base:180,free:30,per:20,sheet:200,discount:90}
+const products = {
+  "6":  { price:1900, base:60,  free:10,  per:8,  sheet:150, discount:0 },
+  "8":  { price:2800, base:100, free:20,  per:15, sheet:150, discount:50 },
+  "10": { price:3300, base:130, free:30,  per:20, sheet:200, discount:65 },
+  "12": { price:4000, base:150, free:30,  per:20, sheet:200, discount:75 },
+  "14": { price:4900, base:180, free:30,  per:20, sheet:200, discount:90 }
 };
-const fmt=n=>new Intl.NumberFormat('es-MX',{style:'currency',currency:'MXN',maximumFractionDigits:0}).format(n);
-const catalog=document.getElementById('catalog');
-const size=document.getElementById('size');
-Object.entries(products).forEach(([inch,p])=>{
-catalog.insertAdjacentHTML('beforeend',`<article class="size-card" onclick="openGallery6()" style="cursor:pointer"><h3>${inch} pulgadas</h3><div class="price">${fmt(p.price)}</div><p>Hasta ${p.base+p.free} fotografías</p><p>15 hojas incluidas</p><p style="color:#98734d;font-size:13px">Ver ejemplos de álbumes ↗</p></article>`);
-size.insertAdjacentHTML('beforeend',`<option value="${inch}">${inch} pulgadas — ${fmt(p.price)}</option>`);
+
+const galleryVideos = {
+  "6": 4,
+  "8": 8,
+  "10": 11,
+  "12": 2,
+  "14": 2
+};
+
+const repo = "https://raw.githubusercontent.com/AliceHusni/al-design/refs/heads/main/";
+
+const fmt = n => "$" + Math.round(n).toLocaleString("es-MX");
+
+const catalog = document.getElementById("catalog");
+const size = document.getElementById("size");
+const photos = document.getElementById("photos");
+const extraSheets = document.getElementById("extraSheets");
+
+Object.entries(products).forEach(([inch, p]) => {
+  catalog.insertAdjacentHTML("beforeend", `
+    <article class="size-card" data-size="${inch}" tabindex="0" role="button">
+      <h3>${inch} pulgadas</h3>
+      <div class="price">${fmt(p.price)}</div>
+      <p>Hasta ${p.base + p.free} fotografías</p>
+      <p>15 hojas incluidas</p>
+      <p class="gallery-hint">Ver fotos y videos ↗</p>
+    </article>
+  `);
 });
-size.value='6';
-const options={
-cover:[['vinyl','Vinipiel lisa','Incluida',0],['photo','Fotografía impresa','Incluida',0],['engrave','Vinipiel con grabado en caliente','+$350',350],['acrylic','Acrílico','+$850',850]],
-back:[['vinyl','Vinipiel lisa','Incluida',0],['photo','Fotografía impresa','+$150',150],['engrave','Vinipiel con grabado en caliente','+$350',350],['acrylic','Acrílico','+$850',850]],
-spine:[['vinyl','Vinipiel lisa','Incluida',0],['engrave','Vinipiel con grabado','+$350',350]]
-};
-function renderChoices(key,id){
-document.getElementById(id).innerHTML=options[key].map((o,i)=>`<label class="choice"><input type="radio" name="${key}" value="${o[0]}" ${i===0?'checked':''}><span><strong>${o[1]}</strong><small>${o[2]}</small></span></label>`).join('');
+
+function openGallery(inch) {
+  const old = document.querySelector(".gallery-overlay");
+  if (old) old.remove();
+
+  const total = galleryVideos[inch] || 0;
+
+  const overlay = document.createElement("div");
+  overlay.className = "gallery-overlay";
+
+  overlay.innerHTML = `
+    <div class="gallery-box">
+      <button class="gallery-close" type="button" aria-label="Cerrar">×</button>
+      <h2>Álbum de ${inch} pulgadas</h2>
+      <p>Conoce algunos de nuestros diseños y acabados.</p>
+      <div class="gallery-grid">
+        ${Array.from({length: total}, (_, i) => `
+          <video controls playsinline preload="metadata">
+            <source src="${repo}album-${inch}-video${i + 1}.mp4" type="video/mp4">
+            Tu navegador no puede reproducir este video.
+          </video>
+        `).join("")}
+      </div>
+    </div>
+  `;
+
+  document.body.appendChild(overlay);
+
+  const close = () => overlay.remove();
+
+  overlay.querySelector(".gallery-close").addEventListener("click", close);
+
+  overlay.addEventListener("click", e => {
+    if (e.target === overlay) close();
+  });
+
+  document.addEventListener("keydown", function esc(e) {
+    if (e.key === "Escape") {
+      close();
+      document.removeEventListener("keydown", esc);
+    }
+  });
 }
-renderChoices('cover','coverChoices');
-renderChoices('back','backChoices');
-renderChoices('spine','spineChoices');
-const swatches=[['Negro','#29282a'],['Azul marino','#29394f'],['Gris','#858585'],['Café','#68504b'],['Rosa fuerte','#ed477b'],['Rosa claro','#e8b5b9'],['Azul turquesa','#39b9b5'],['Azul bebé','#dce8ed']];
-let selectedColor='Arena';
-document.getElementById('swatches').innerHTML=swatches.map(([name,color],i)=>`<button class="swatch" type="button" title="${name}" aria-label="${name}" aria-pressed="${i===0}" style="background:${color}" data-name="${name}"></button>`).join('');
-document.getElementById('swatches').addEventListener('click',e=>{
-const b=e.target.closest('button.swatch');if(!b)return;
-selectedColor=b.dataset.name;
-document.querySelectorAll('.swatch').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
-document.getElementById('swatchLabel').textContent='Color seleccionado: '+selectedColor;
+
+catalog.addEventListener("click", e => {
+  const card = e.target.closest(".size-card");
+  if (card) openGallery(card.dataset.size);
 });
-function selected(key){return document.querySelector(`input[name="${key}"]:checked`).value}
-function textField(id,label){return `<div class="field"><label for="${id}">${label}</label><input type="text" id="${id}" placeholder="Escribe aquí"></div>`}
-function selectField(id,label,values){return `<div class="field"><label for="${id}">${label}</label><select id="${id}">${values.map(v=>`<option>${v}</option>`).join('')}</select></div>`}
-function engravePanel(prefix,title){
-return `<div class="subpanel"><h4>Grabado en caliente · ${title}</h4><p class="muted">El grabado se realiza en caliente. El tono puede variar dependiendo del color de la vinipiel seleccionada.</p>${textField(prefix+'Text','Texto para grabar')}${selectField(prefix+'Font','Tipo de letra',['Normal','Cursiva'])}${selectField(prefix+'Size','Tamaño',['Chico','Mediano','Grande'])}${selectField(prefix+'Place','Ubicación',['Arriba','Abajo','En medio','Esquinado'])}</div>`;
+
+catalog.addEventListener("keydown", e => {
+  const card = e.target.closest(".size-card");
+  if (card && (e.key === "Enter" || e.key === " ")) {
+    e.preventDefault();
+    openGallery(card.dataset.size);
+  }
+});
+
+Object.keys(products).forEach(inch => {
+  size.insertAdjacentHTML("beforeend", `<option value="${inch}">${inch} pulgadas</option>`);
+});
+
+const coverChoices = document.getElementById("coverChoices");
+const backChoices = document.getElementById("backChoices");
+const spineChoices = document.getElementById("spineChoices");
+
+const coverOptions = [
+  ["vinyl", "Vinipiel lisa", 0],
+  ["photo", "Portada con fotografía", 0],
+  ["engraved", "Vinipiel con grabado en caliente", 350],
+  ["acrylic", "Portada de acrílico", 850]
+];
+
+const backOptions = [
+  ["vinyl", "Vinipiel lisa", 0],
+  ["photo", "Contraportada con fotografía", 150],
+  ["engraved", "Grabado en caliente", 350],
+  ["acrylic", "Contraportada de acrílico", 850]
+];
+
+const spineOptions = [
+  ["vinyl", "Lomo de vinipiel liso", 0],
+  ["engraved", "Lomo con grabado", 350]
+];
+
+function makeChoices(container, name, options) {
+  container.innerHTML = options.map((o, i) => `
+    <label class="choice">
+      <input type="radio" name="${name}" value="${o[0]}" ${i === 0 ? "checked" : ""}>
+      <span>${o[1]} ${o[2] ? "(+" + fmt(o[2]) + ")" : "(Incluido)"}</span>
+    </label>
+  `).join("");
 }
-function renderDetails(){
-const cover=selected('cover'),back=selected('back'),spine=selected('spine');
-const coverBox=document.getElementById('coverDetails');
-const backBox=document.getElementById('backDetails');
-const spineBox=document.getElementById('spineDetails');
-coverBox.innerHTML='';backBox.innerHTML='';spineBox.innerHTML='';
-if(cover==='vinyl'){
-coverBox.innerHTML='<div class="subpanel"><h4>Ejemplo de vinipiel lisa</h4><img src="https://raw.githubusercontent.com/AliceHusni/al-design/refs/heads/main/Tres%20a%CC%81lbumes%20sobre%20ma%CC%81rmol%20beige.png" alt="Ejemplo de vinipiel lisa" style="width:220px;height:180px;object-fit:contain;display:block;margin:12px auto;border:1px solid #e8dfd4;"></div>';
+
+makeChoices(coverChoices, "cover", coverOptions);
+makeChoices(backChoices, "back", backOptions);
+makeChoices(spineChoices, "spine", spineOptions);
+
+const coverDetails = document.getElementById("coverDetails");
+const backDetails = document.getElementById("backDetails");
+const spineDetails = document.getElementById("spineDetails");
+
+const coverExamples = [
+  ["Una fotografía", "832eeb4e-1a40-4d75-bb86-3a01a571c4c4%202.JPG"],
+  ["Dos fotografías", "dosfotos.jpg"],
+  ["Tres fotografías", "tresfotos.jpg"],
+  ["Diseño especial", "Portada%20rosa%20con%20rostro%20difuminado.png"]
+];
+
+function renderDetails() {
+  const cover = document.querySelector('input[name="cover"]:checked')?.value;
+  const back = document.querySelector('input[name="back"]:checked')?.value;
+  const spine = document.querySelector('input[name="spine"]:checked')?.value;
+
+  if (cover === "photo") {
+    coverDetails.innerHTML = `
+      <h4>Diseño de portada</h4>
+      <div class="option-gallery">
+        ${coverExamples.map((item, i) => `
+          <label class="design-option">
+            <img src="${repo}${item[1]}" alt="${item[0]}" onerror="this.style.display='none'">
+            <span>
+              <input type="radio" name="photoDesign" value="${i}" ${i === 0 ? "checked" : ""}>
+              ${item[0]}
+            </span>
+          </label>
+        `).join("")}
+      </div>
+    `;
+  } else if (cover === "engraved") {
+    coverDetails.innerHTML = `
+      <p>Ejemplo de grabado:</p>
+      <img class="detail-example" src="${repo}IMG_5648.jpg" alt="Ejemplo de grabado">
+      <label>Texto para grabar</label>
+      <input id="coverEngraving" type="text" placeholder="Escribe el texto">
+    `;
+  } else if (cover === "vinyl") {
+    coverDetails.innerHTML = `
+      <p>Ejemplo de portada de vinipiel:</p>
+      <img class="detail-example" src="${repo}Tres%20a%CC%81lbumes%20sobre%20ma%CC%81rmol%20beige.png" alt="Álbumes de vinipiel">
+    `;
+  } else {
+    coverDetails.innerHTML = `<p>Portada de acrílico.</p>`;
+  }
+
+  if (back === "photo") {
+    backDetails.innerHTML = `
+      <label>Fotografía para contraportada</label>
+      <p>Podrás subirla en el siguiente paso.</p>
+    `;
+  } else if (back === "engraved") {
+    backDetails.innerHTML = `
+      <label>Texto para grabar en contraportada</label>
+      <input id="backEngraving" type="text" placeholder="Escribe el texto">
+    `;
+  } else if (back === "acrylic") {
+    backDetails.innerHTML = `<p>Contraportada de acrílico.</p>`;
+  } else {
+    backDetails.innerHTML = "";
+  }
+
+  if (spine === "engraved") {
+    spineDetails.innerHTML = `
+      <label>Texto para grabar en el lomo</label>
+      <input id="spineEngraving" type="text" placeholder="Escribe el texto">
+    `;
+  } else {
+    spineDetails.innerHTML = "";
+  }
 }
-if(back==='vinyl'){
-backBox.innerHTML='<div class="subpanel"><h4>Ejemplo de vinipiel lisa</h4><img src="https://raw.githubusercontent.com/AliceHusni/al-design/refs/heads/main/Tres%20a%CC%81lbumes%20sobre%20ma%CC%81rmol%20beige.png" alt="Ejemplo de vinipiel lisa" style="width:220px;height:180px;object-fit:contain;display:block;margin:12px auto;border:1px solid #e8dfd4;"></div>';
-}
-if(spine==='vinyl'){
-spineBox.innerHTML='<div class="subpanel"><h4>Ejemplo de vinipiel lisa</h4><img src="https://raw.githubusercontent.com/AliceHusni/al-design/refs/heads/main/Tres%20a%CC%81lbumes%20sobre%20ma%CC%81rmol%20beige.png" alt="Ejemplo de vinipiel lisa" style="width:220px;height:180px;object-fit:contain;display:block;margin:12px auto;border:1px solid #e8dfd4;"></div>';
-}
-if(cover==='acrylic'){
-coverBox.innerHTML='<div class="subpanel"><h4>Ejemplo de portada de acrílico</h4><img src="https://raw.githubusercontent.com/AliceHusni/al-design/main/portada-acrilico.png" alt="Ejemplo de portada de acrílico" style="width:220px;height:180px;object-fit:contain;display:block;margin:12px auto;border:1px solid #e8dfd4;"></div>';
-}
-if(back==='acrylic'){
-backBox.innerHTML='<div class="subpanel"><h4>Ejemplo de contraportada de acrílico</h4><img src="https://raw.githubusercontent.com/AliceHusni/al-design/main/portada-acrilico.png" alt="Ejemplo de contraportada de acrílico" style="width:220px;height:180px;object-fit:contain;display:block;margin:12px auto;border:1px solid #e8dfd4;"></div>';
-}
-if(cover==='photo'){
-coverBox.innerHTML=`
-<div class="subpanel">
-<h4>Diseño de portada fotográfica</h4>
-<div class="choices">
-<label class="choice"><input type="radio" name="photoDesign" value="Una fotografía" checked><span>Una fotografía</span></label>
-<label class="choice"><input type="radio" name="photoDesign" value="Dos fotografías"><span>Dos fotografías</span></label>
-<label class="choice"><input type="radio" name="photoDesign" value="Tres fotografías"><span>Tres fotografías</span></label>
-<label class="choice"><input type="radio" name="photoDesign" value="Diseño especial personalizado"><span>Diseño especial personalizado</span></label>
-</div>
-<div id="photoExample"></div>
-${textField('coverTitle','¿Qué quieres que diga el título de tu portada?')}
-</div>`;
-const showPhotoExample=()=>{
-const chosen=coverBox.querySelector('input[name="photoDesign"]:checked').value;
-const examples={
-'Una fotografía':'https://raw.githubusercontent.com/AliceHusni/al-design/refs/heads/main/832eeb4e-1a40-4d75-bb86-3a01a571c4c4%202.JPG',
-'Dos fotografías':'https://raw.githubusercontent.com/AliceHusni/al-design/refs/heads/main/dosfotos.jpg',
-'Tres fotografías':'https://raw.githubusercontent.com/AliceHusni/al-design/refs/heads/main/tresfotos.jpg',
-'Diseño especial personalizado':'https://raw.githubusercontent.com/AliceHusni/al-design/refs/heads/main/Portada%20rosa%20con%20rostro%20difuminado.png'
+
+const colors = [
+  ["Negro", "#29282a"],
+  ["Azul marino", "#29394f"],
+  ["Gris", "#858585"],
+  ["Café", "#68504b"],
+  ["Rosa fuerte", "#ed477b"],
+  ["Rosa claro", "#e8b5b9"],
+  ["Azul turquesa", "#39b9b5"],
+  ["Azul bebé", "#dce8ed"]
+];
+
+const swatches = document.getElementById("swatches");
+const swatchLabel = document.getElementById("swatchLabel");
+
+swatches.innerHTML = colors.map((c, i) => `
+  <button type="button" class="swatch" data-color="${i}"
+    title="${c[0]}" aria-label="${c[0]}"
+    style="background:${c[1]}"></button>
+`).join("");
+
+let selectedColor = 0;
+
+swatches.addEventListener("click", e => {
+  const button = e.target.closest(".swatch");
+  if (!button) return;
+  selectedColor = Number(button.dataset.color);
+  swatchLabel.textContent = colors[selectedColor][0];
+  swatches.querySelectorAll(".swatch").forEach(b => b.classList.remove("selected"));
+  button.classList.add("selected");
+  update();
+});
+
+swatches.querySelector(".swatch")?.classList.add("selected");
+swatchLabel.textContent = colors[0][0];
+
+const promoCodes = {
+  "ALICE10": 10,
+  "CLIENTE15": 15,
+  "VIP20": 20
 };
-coverBox.querySelector('#photoExample').innerHTML='<img src="'+examples[chosen]+'" style="width:100%;max-width:350px;height:auto;display:block;margin:15px auto;border:1px solid #e8dfd4;">';
-};
-coverBox.querySelectorAll('input[name="photoDesign"]').forEach(input=>input.addEventListener('change',showPhotoExample));
-showPhotoExample();
-}
-if(cover==='engrave'){
-coverBox.innerHTML=engravePanel('cover','Portada')+'<div class="subpanel"><h4>Ejemplo de vinipiel con grabado en caliente</h4><img src="https://raw.githubusercontent.com/AliceHusni/al-design/refs/heads/main/IMG_5648.jpg" alt="Ejemplo de vinipiel con grabado en caliente" style="width:220px;height:180px;object-fit:contain;display:block;margin:12px auto;border:1px solid #e8dfd4;"></div>';
-}
-if(back==='engrave')backBox.innerHTML=engravePanel('back','Contraportada');
-if(spine==='engrave'){
-spineBox.innerHTML=`<div class="subpanel"><h4>Grabado del lomo</h4><p class="muted">El grabado se realiza en caliente. El tono puede variar dependiendo del color de la vinipiel seleccionada.</p>${textField('spineText','Texto para el lomo')}${selectField('spineFont','Tipo de letra',['Normal','Cursiva'])}${selectField('spinePlace','Ubicación',['Arriba','En medio','Abajo'])}</div>`;
-}
-}
-['cover','back','spine'].forEach(k=>document.getElementById(k+'Choices').addEventListener('change',()=>{renderDetails();update();}));
 
-const promoCodes={'ALICE10':0.10,'CLIENTE15':0.15,'VIP20':0.20};
-
-function update(){
-const p=products[size.value];
-const photos=Math.max(1,Math.floor(Number(document.getElementById('photos').value)||1));
-const vol=Math.max(0,Math.floor(Number(document.getElementById('extraSheets').value)||0));
-const automatic=Math.ceil(Math.max(0,photos-(p.base+p.free))/p.per);
-const sheets=automatic+vol;
-const eligible=p.discount!==null&&photos<=p.discount;
-const cover=options.cover.find(x=>x[0]===selected('cover'));
-const back=options.back.find(x=>x[0]===selected('back'));
-const spine=options.spine.find(x=>x[0]===selected('spine'));
-const extras=cover[3]+back[3]+spine[3];
-const sheetCost=sheets*p.sheet;
-const subtotal=p.price+sheetCost+extras;
-const enteredCode=document.getElementById('discountCode').value.trim().toUpperCase();
-const promoRate=promoCodes[enteredCode]||0;
-const discountRate=Math.max(eligible?0.10:0,promoRate);
-const discount=subtotal*discountRate;
-const discountStatus=document.getElementById('discountStatus');
-if(enteredCode){
-discountStatus.textContent=promoRate?'¡Código aplicado! '+Math.round(promoRate*100)+'% de descuento.':'Código no válido. Revisa que esté escrito correctamente.';
-}else{
-discountStatus.textContent='Introduce tu código personal para obtener tu descuento.';
-}
-const total=subtotal-discount;
-document.getElementById('capacityNote').textContent=`Este tamaño incluye ${p.base} fotografías base y ${p.free} fotografías adicionales sin costo (máximo ${p.base+p.free}) dentro de las 15 hojas. Capacidad de referencia: ${p.per} fotografías por hoja.`;
-document.getElementById('discountNote').innerHTML=p.discount===null?'Este tamaño no participa en el descuento del 10%.':`Descuento del 10% ${eligible?'<span class="pill">Aplicado</span>':'<span class="pill">No aplica</span>'}: disponible con hasta ${p.discount} fotografías. Se calcula sobre el subtotal completo.`;
-const rows=[['Álbum '+size.value+' pulgadas',p.price],['Hojas adicionales automáticas ('+automatic+')',automatic*p.sheet],['Hojas adicionales voluntarias ('+vol+')',vol*p.sheet],['Acabados seleccionados',extras]];
-document.getElementById('summaryLines').innerHTML=rows.filter(r=>r[1]!==0||r[0].startsWith('Álbum')).map(r=>`<div class="line"><span>${r[0]}</span><span>${fmt(r[1])}</span></div>`).join('')+(discountRate>0?`<div class="line discount"><span>Descuento ${Math.round(discountRate*100)}%</span><span>−${fmt(discount)}</span></div>`:'');
-document.getElementById('total').textContent=fmt(total);
-const reviewLines=document.getElementById('reviewSummaryLines');
-if(reviewLines){
-reviewLines.innerHTML=document.getElementById('summaryLines').innerHTML;
-document.getElementById('reviewTotal').textContent=fmt(total);
-document.getElementById('reviewDiscountNote').textContent=discountRate>0?'Descuento aplicado: '+Math.round(discountRate*100)+'%.':'No se ha aplicado un código promocional.';
-}
+function getSelected(name) {
+  return document.querySelector(`input[name="${name}"]:checked`)?.value || "";
 }
 
-size.addEventListener('change',update);
-document.getElementById('discountCode').addEventListener('input',update);
-['photos','extraSheets'].forEach(id=>document.getElementById(id).addEventListener('input',update));
+function calculate() {
+  const inch = size.value || "6";
+  const p = products[inch];
+  const photoCount = Math.max(0, Number(photos.value) || 0);
+  const voluntarySheets = Math.max(0, Number(extraSheets.value) || 0);
+
+  const includedPhotos = p.base + p.free;
+  const automaticSheets = Math.ceil(Math.max(0, photoCount - includedPhotos) / p.per);
+  const totalSheets = 15 + automaticSheets + voluntarySheets;
+
+  const cover = getSelected("cover");
+  const back = getSelected("back");
+  const spine = getSelected("spine");
+
+  const coverPrice = coverOptions.find(o => o[0] === cover)?.[2] || 0;
+  const backPrice = backOptions.find(o => o[0] === back)?.[2] || 0;
+  const spinePrice = spineOptions.find(o => o[0] === spine)?.[2] || 0;
+
+  const automaticDiscount = p.discount && photoCount <= p.discount ? 10 : 0;
+  const code = document.getElementById("discountCode").value.trim().toUpperCase();
+  const codeDiscount = promoCodes[code] || 0;
+  const discount = Math.max(automaticDiscount, codeDiscount);
+
+  const sheetCost = (automaticSheets + voluntarySheets) * p.sheet;
+  const subtotal = p.price + sheetCost + coverPrice + backPrice + spinePrice;
+  const total = subtotal * (1 - discount / 100);
+
+  return {
+    inch, p, photoCount, automaticSheets, voluntarySheets,
+    totalSheets, coverPrice, backPrice, spinePrice,
+    sheetCost, subtotal, automaticDiscount, codeDiscount,
+    discount, total
+  };
+}
+
+function update() {
+  const c = calculate();
+
+  document.getElementById("capacityNote").textContent =
+    `Este álbum incluye ${c.p.base} fotografías base y ${c.p.free} fotografías adicionales sin costo.`;
+
+  document.getElementById("discountNote").textContent =
+    c.automaticDiscount
+      ? "¡Se aplica automáticamente un 10% de descuento por cantidad de fotografías!"
+      : "";
+
+  const lines = [
+    ["Álbum de " + c.inch + " pulgadas", fmt(c.p.price)],
+    ["Fotografías interiores", c.photoCount],
+    ["Hojas incluidas", "15"],
+    ["Hojas adicionales por fotografías", c.automaticSheets],
+    ["Hojas adicionales elegidas", c.voluntarySheets],
+    ["Costo de hojas adicionales", fmt(c.sheetCost)],
+    ["Portada", fmt(c.coverPrice)],
+    ["Contraportada", fmt(c.backPrice)],
+    ["Lomo", fmt(c.spinePrice)],
+    ["Color de vinipiel", colors[selectedColor][0]]
+  ];
+
+  document.getElementById("summaryLines").innerHTML =
+    lines.map(l => `<div class="summary-line"><span>${l[0]}</span><strong>${l[1]}</strong></div>`).join("");
+
+  document.getElementById("total").textContent = fmt(c.total);
+
+  const status = document.getElementById("discountStatus");
+  if (c.codeDiscount) {
+    status.textContent = `Código aplicado: ${c.codeDiscount}% de descuento.`;
+  } else if (c.automaticDiscount) {
+    status.textContent = "Descuento automático del 10% aplicado.";
+  } else if (document.getElementById("discountCode").value.trim()) {
+    status.textContent = "El código no es válido.";
+  } else {
+    status.textContent = "";
+  }
+
+  document.getElementById("reviewSummaryLines").innerHTML =
+    lines.map(l => `<div class="summary-line"><span>${l[0]}</span><strong>${l[1]}</strong></div>`).join("");
+
+  document.getElementById("reviewTotal").textContent = fmt(c.total);
+  document.getElementById("reviewDiscountNote").textContent =
+    c.discount ? `Descuento aplicado: ${c.discount}%` : "";
+}
+
+[size, photos, extraSheets].forEach(el => {
+  el.addEventListener("input", update);
+  el.addEventListener("change", update);
+});
+
+[coverChoices, backChoices, spineChoices].forEach(el => {
+  el.addEventListener("change", () => {
+    renderDetails();
+    update();
+  });
+});
+
+document.getElementById("discountCode").addEventListener("input", update);
+
 renderDetails();
 update();
 
-const interiorPhotos=document.getElementById('interiorPhotos');
+const uploadSection = document.getElementById("uploadSection");
+const reviewSection = document.getElementById("reviewSection");
 
-function updatePhotoCounter(){
-const limit=Math.max(1,Number(document.getElementById('photos').value)||1);
-const mode=document.querySelector('input[name="uploadMode"]:checked')?.value||'together';
-const sheetInputs=document.querySelectorAll('.sheetPhotoInput');
-const count=mode==='sheets'?Array.from(sheetInputs).reduce((sum,input)=>sum+(input._selectedFiles||[]).length,0):interiorPhotos.files.length;
-document.getElementById('photoCounter').textContent='Fotografías seleccionadas: '+count;
-document.getElementById('photoRemaining').textContent=count<limit?'Fotografías disponibles: '+(limit-count):count===limit?'Llegaste al límite de fotografías.':'Te pasaste del límite por '+(count-limit)+' fotografías.';
-document.getElementById('extraPhotoOptions').style.display=count>=limit?'block':'none';
+document.getElementById("continuePhotos").addEventListener("click", () => {
+  uploadSection.style.display = "block";
+  uploadSection.scrollIntoView({behavior:"smooth"});
+  renderSheets();
+  updatePhotoCounter();
+});
+
+const uploadMode = document.querySelectorAll('input[name="uploadMode"]');
+const sheetsContainer = document.getElementById("sheetsContainer");
+const interiorPhotos = document.getElementById("interiorPhotos");
+const photoCounter = document.getElementById("photoCounter");
+const photoRemaining = document.getElementById("photoRemaining");
+const extraPhotoOptions = document.getElementById("extraPhotoOptions");
+const togetherUpload = document.getElementById("togetherUpload");
+
+let sheetFiles = [];
+
+function currentPhotoLimit() {
+  const c = calculate();
+  return c.p.base + c.p.free;
 }
 
-function renderSheetThumbs(card){
-const area=card.querySelector('.photoThumbs');
-area.innerHTML='';
-(card._selectedFiles||[]).forEach((file,index)=>{
-const url=URL.createObjectURL(file);
-const thumb=document.createElement('div');
-thumb.style.cssText='position:relative;width:65px;height:65px;';
-const img=document.createElement('img');
-img.src=url;img.alt='Fotografía '+(index+1);
-img.style.cssText='width:65px;height:65px;object-fit:cover;border-radius:5px;';
-const remove=document.createElement('button');
-remove.type='button';remove.textContent='×';
-remove.style.cssText='position:absolute;top:-7px;right:-7px;background:#8b514b;color:white;border:0;border-radius:50%;width:21px;height:21px;cursor:pointer;font-size:16px;';
-thumb.appendChild(img);thumb.appendChild(remove);area.appendChild(thumb);
-remove.addEventListener('click',()=>{
-card._selectedFiles.splice(index,1);
-const dt=new DataTransfer();
-card._selectedFiles.forEach(f=>dt.items.add(f));
-card.querySelector('.sheetPhotoInput').files=dt.files;
-renderSheetThumbs(card);updatePhotoCounter();
-});
-});
+function updatePhotoCounter() {
+  let count = 0;
+
+  if (getSelected("uploadMode") === "together") {
+    count = interiorPhotos.files.length;
+  } else {
+    count = sheetFiles.reduce((sum, files) => sum + files.length, 0);
+  }
+
+  const limit = currentPhotoLimit();
+  photoCounter.textContent = `${count} fotografías seleccionadas`;
+  photoRemaining.textContent = count > limit
+    ? `Tienes ${count - limit} fotografías por encima del límite incluido.`
+    : `Te quedan ${limit - count} fotografías dentro del límite incluido.`;
+
+  extraPhotoOptions.style.display = count > limit ? "block" : "none";
 }
 
-function renderSheets(){
-const p=products[size.value];
-const photos=Math.max(1,Number(document.getElementById('photos').value)||1);
-const extra=Math.max(0,Number(document.getElementById('extraSheets').value)||0);
-const automatic=Math.ceil(Math.max(0,photos-(p.base+p.free))/p.per);
-const totalSheets=15+automatic+extra;
-const container=document.getElementById('sheetsContainer');
-while(container.children.length<totalSheets){
-const i=container.children.length+1;
-const card=document.createElement('div');
-card.className='subpanel';card.style.margin='12px 0';card.style.padding='18px';card._selectedFiles=[];
-card.innerHTML='<h4>Hoja '+i+'</h4><p class="muted">Sube aquí las fotografías que quieras para esta hoja.</p><input class="sheetPhotoInput" type="file" accept="image/*" multiple><div class="photoThumbs" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;"></div>';
-container.appendChild(card);
-const input=card.querySelector('.sheetPhotoInput');
-input.addEventListener('change',()=>{
-const newFiles=Array.from(input.files);
-card._selectedFiles=card._selectedFiles.concat(newFiles);
-const dt=new DataTransfer();
-card._selectedFiles.forEach(file=>dt.items.add(file));
-input.files=dt.files;
-renderSheetThumbs(card);updatePhotoCounter();
-});
-}
-updatePhotoCounter();
-}
+function renderSheets() {
+  const c = calculate();
+  const numberOfSheets = Math.max(15, c.totalSheets);
 
-function enablePhotoRemoval(inputId,previewId){
-const input=document.getElementById(inputId);
-const preview=document.getElementById(previewId);
-input.addEventListener('change',()=>{
-preview.innerHTML='';
-Array.from(input.files).forEach((file,index)=>{
-const item=document.createElement('div');
-item.style.display='inline-block';item.style.margin='10px';item.style.position='relative';
-const img=document.createElement('img');
-img.src=URL.createObjectURL(file);
-img.style.cssText='width:85px;height:85px;object-fit:cover;display:block;';
-const remove=document.createElement('button');
-remove.type='button';remove.textContent='×';
-remove.style.cssText='position:absolute;top:-10px;right:-10px;width:30px;height:30px;border:0;border-radius:50%;background:#9b625f;color:white;font-size:24px;line-height:25px;cursor:pointer;';
-remove.onclick=()=>{
-const transfer=new DataTransfer();
-Array.from(input.files).forEach((f,i)=>{if(i!==index)transfer.items.add(f);});
-input.files=transfer.files;
-input.dispatchEvent(new Event('change'));
-};
-item.appendChild(img);item.appendChild(remove);preview.appendChild(item);
-});
-});
+  sheetsContainer.innerHTML = "";
+
+  for (let i = 0; i < numberOfSheets; i++) {
+    const card = document.createElement("div");
+    card.className = "sheet-card";
+
+    const title = document.createElement("h4");
+    title.textContent = `Hoja ${i + 1}`;
+
+    const input = document.createElement("input");
+    input.type = "file";
+    input.accept = "image/*";
+    input.multiple = true;
+
+    const preview = document.createElement("div");
+    preview.className = "sheet-preview";
+
+    input.addEventListener("change", () => {
+      sheetFiles[i] = Array.from(input.files || []);
+      preview.innerHTML = "";
+
+      sheetFiles[i].forEach(file => {
+        const img = document.createElement("img");
+        img.src = URL.createObjectURL(file);
+        img.alt = file.name;
+        preview.appendChild(img);
+      });
+
+      updatePhotoCounter();
+    });
+
+    card.append(title, input, preview);
+    sheetsContainer.appendChild(card);
+  }
 }
 
-enablePhotoRemoval('coverFinalFiles','coverFinalPreview');
-enablePhotoRemoval('backFinalFiles','backFinalPreview');
-interiorPhotos.addEventListener('change',updatePhotoCounter);
+interiorPhotos.addEventListener("change", updatePhotoCounter);
 
-document.querySelectorAll('input[name="uploadMode"]').forEach(input=>{
-input.addEventListener('change',()=>{
-const mode=document.querySelector('input[name="uploadMode"]:checked')?.value||'together';
-document.getElementById('togetherUpload').style.display=mode==='together'?'block':'none';
-document.getElementById('sheetUploads').style.display=mode==='sheets'?'block':'none';
-if(mode==='sheets')renderSheets();else updatePhotoCounter();
-});
-});
-
-size.addEventListener('change',()=>{
-updatePhotoCounter();
-if(document.querySelector('input[name="uploadMode"]:checked').value==='sheets')renderSheets();
-});
-document.getElementById('photos').addEventListener('input',()=>{
-if(document.querySelector('input[name="uploadMode"]:checked').value==='sheets')renderSheets();
-});
-document.getElementById('extraSheets').addEventListener('input',()=>{
-if(document.querySelector('input[name="uploadMode"]:checked').value==='sheets')renderSheets();
+uploadMode.forEach(radio => {
+  radio.addEventListener("change", () => {
+    const mode = getSelected("uploadMode");
+    togetherUpload.style.display = mode === "together" ? "block" : "none";
+    sheetsContainer.style.display = mode === "sheets" ? "grid" : "none";
+    renderSheets();
+    updatePhotoCounter();
+  });
 });
 
-document.getElementById('addExtraPhotos').addEventListener('click',()=>{
-const current=Number(document.getElementById('photos').value)||1;
-const additional=Math.max(1,Number(document.getElementById('extraPhotos').value)||1);
-document.getElementById('photos').value=current+additional;
-update();renderSheets();updatePhotoCounter();
+document.getElementById("addExtraPhotos").addEventListener("click", () => {
+  const c = calculate();
+  extraSheets.value = Number(extraSheets.value || 0) + 1;
+  update();
+  renderSheets();
+  updatePhotoCounter();
 });
 
-document.getElementById('continuePhotos').addEventListener('click',()=>{
-document.getElementById('uploadSection').style.display='block';
-document.getElementById('coverUploadFinal').style.display=selected('cover')==='photo'?'block':'none';
-document.getElementById('backUploadFinal').style.display=selected('back')==='photo'?'block':'none';
-document.getElementById('uploadSection').scrollIntoView({behavior:'smooth'});
-});
+function setupFinalUpload(inputId, previewId) {
+  const input = document.getElementById(inputId);
+  const preview = document.getElementById(previewId);
 
-document.getElementById('reviewOrderButton').addEventListener('click',()=>{
-document.getElementById('uploadSection').style.display='none';
-document.getElementById('reviewSection').style.display='block';
-document.getElementById('reviewSection').scrollIntoView({behavior:'smooth'});
-});
-function openGallery6(){
-  const gallery=document.createElement('div');
-  gallery.id='gallery6';
-  gallery.style.cssText='position:fixed;inset:0;background:rgba(35,25,18,.92);z-index:9999;overflow:auto;padding:35px 20px;color:white;text-align:center;';
-  gallery.innerHTML=`
-    <button onclick="document.getElementById('gallery6').remove()" style="position:fixed;top:15px;right:20px;background:#fff;color:#382719;border:0;padding:12px 18px;cursor:pointer;">CERRAR ✕</button>
-    <h2>Álbum de 6 pulgadas</h2>
-    <p>Conoce nuestros álbumes</p>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;max-width:1100px;margin:25px auto;">
-      <video controls playsinline style="width:100%;border-radius:8px;" src="https://raw.githubusercontent.com/AliceHusni/al-design/refs/heads/main/album-6-video1.mp4"></video>
-      <video controls playsinline style="width:100%;border-radius:8px;" src="https://raw.githubusercontent.com/AliceHusni/al-design/refs/heads/main/album-6-video2.mp4"></video>
-      <video controls playsinline style="width:100%;border-radius:8px;" src="https://raw.githubusercontent.com/AliceHusni/al-design/refs/heads/main/album-6-video3.mp4"></video>
-      <video controls playsinline style="width:100%;border-radius:8px;" src="https://raw.githubusercontent.com/AliceHusni/al-design/refs/heads/main/album-6-video4.mp4"></video>
-    </div>`;
-  document.body.appendChild(gallery);
+  input.addEventListener("change", () => {
+    preview.innerHTML = "";
+
+    Array.from(input.files || []).forEach(file => {
+      const img = document.createElement("img");
+      img.src = URL.createObjectURL(file);
+      img.alt = file.name;
+      preview.appendChild(img);
+    });
+  });
 }
+
+setupFinalUpload("coverFinalFiles", "coverFinalPreview");
+setupFinalUpload("backFinalFiles", "backFinalPreview");
+
+document.getElementById("reviewOrderButton").addEventListener("click", () => {
+  const fields = [
+    "clientName", "clientPhone", "clientEmail",
+    "clientStreet", "clientColony", "clientZip",
+    "clientCity", "clientState"
+  ];
+
+  const missing = fields.some(id => !document.getElementById(id).value.trim());
+
+  if (missing) {
+    alert("Por favor completa tus datos de contacto y dirección.");
+    return;
+  }
+
+  update();
+  reviewSection.style.display = "block";
+  reviewSection.scrollIntoView({behavior:"smooth"});
+});
+
 </script>
 </body>
 </html>
