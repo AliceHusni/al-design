@@ -218,7 +218,7 @@ const fmt=n=>new Intl.NumberFormat('es-MX',{style:'currency',currency:'MXN',maxi
 const catalog=document.getElementById('catalog');
 const size=document.getElementById('size');
 Object.entries(products).forEach(([inch,p])=>{
-catalog.insertAdjacentHTML('beforeend',`<article class="size-card"><h3>${inch} pulgadas</h3><div class="price">${fmt(p.price)}</div><p>Hasta ${p.base+p.free} fotografías</p><p>15 hojas incluidas</p></article>`);
+catalog.insertAdjacentHTML('beforeend',`<article class="size-card" onclick="openGallery6()" style="cursor:pointer"><h3>${inch} pulgadas</h3><div class="price">${fmt(p.price)}</div><p>Hasta ${p.base+p.free} fotografías</p><p>15 hojas incluidas</p><p style="color:#98734d;font-size:13px">Ver ejemplos de álbumes ↗</p></article>`);
 size.insertAdjacentHTML('beforeend',`<option value="${inch}">${inch} pulgadas — ${fmt(p.price)}</option>`);
 });
 size.value='6';
