@@ -507,7 +507,11 @@ function openGallery(inch){
 
     <h2>Álbum de ${inch} pulgadas</h2>
     <p>Conoce nuestros álbumes</p>
-
+<img
+  src="https://raw.githubusercontent.com/AliceHusni/al-design/refs/heads/main/${inch}%20pulgadas.png"
+  alt="Álbum de ${inch} pulgadas"
+  style="display:block;width:100%;max-width:650px;height:auto;object-fit:contain;margin:25px auto;border-radius:10px;"
+>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;max-width:1100px;margin:25px auto;">
       ${Array.from({length:total},(_,i)=>`
         <video controls playsinline preload="metadata"
