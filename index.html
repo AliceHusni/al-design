@@ -105,6 +105,44 @@ button,input,select{font:inherit}
 <div class="step"><h3>03. Contraportada</h3><div class="choices" id="backChoices"></div><div id="backDetails"></div></div>
 <div class="step"><h3>04. Lomo</h3><div class="choices" id="spineChoices"></div><div id="spineDetails"></div></div>
 <div class="step">
+  <h3>05. Elige el estilo de tu interior</h3>
+  <p class="muted">Selecciona el diseño que más te guste para las páginas de tu álbum.</p>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;">
+
+    <label style="cursor:pointer;">
+      <input type="radio" name="interiorStyle" value="Clásico con fondo de colores" checked>
+      <strong>Clásico con fondo de colores</strong>
+      <img src="https://raw.githubusercontent.com/AliceHusni/al-design/refs/heads/main/%C3%81lbum%20cl%C3%A1sico%20con%20collage%20colorido.png" style="width:100%;height:160px;object-fit:contain;border-radius:8px;">
+    </label>
+
+    <label style="cursor:pointer;">
+      <input type="radio" name="interiorStyle" value="Clásico con cubos">
+      <strong>Clásico con cubos</strong>
+      <img src="https://raw.githubusercontent.com/AliceHusni/al-design/refs/heads/main/%C3%81lbum%20cl%C3%A1sico%20de%20LEGOLAND.png" style="width:100%;height:160px;object-fit:contain;border-radius:8px;">
+    </label>
+
+    <label style="cursor:pointer;">
+      <input type="radio" name="interiorStyle" value="Blanco clásico">
+      <strong>Blanco clásico</strong>
+      <img src="https://raw.githubusercontent.com/AliceHusni/al-design/refs/heads/main/%C3%81lbum%20familiar%20entre%20globos%20pastel.png" style="width:100%;height:160px;object-fit:contain;border-radius:8px;">
+    </label>
+
+    <label style="cursor:pointer;">
+      <input type="radio" name="interiorStyle" value="Scrapbook divertido">
+      <strong>Scrapbook divertido</strong>
+      <img src="https://raw.githubusercontent.com/AliceHusni/al-design/refs/heads/main/%C3%81lbum%20familiar_%20recuerdos%20de%20viaje.png" style="width:100%;height:160px;object-fit:contain;border-radius:8px;">
+    </label>
+
+    <label style="cursor:pointer;">
+      <input type="radio" name="interiorStyle" value="Elegante con movimiento">
+      <strong>Elegante con movimiento</strong>
+      <img src="https://raw.githubusercontent.com/AliceHusni/al-design/refs/heads/main/Elegante%20movimiento%20en%20el%20jard%C3%ADn.png" style="width:100%;height:160px;object-fit:contain;border-radius:8px;">
+    </label>
+
+  </div>
+</div>
+  <div class="step">
 <h3>05. Color de vinipiel</h3>
 <p class="muted">El mismo muestrario se utiliza en portada, contraportada y lomo.</p>
 <div class="swatches" id="swatches"></div>
