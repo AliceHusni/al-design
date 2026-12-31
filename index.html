@@ -493,6 +493,30 @@ document.getElementById('uploadSection').scrollIntoView({behavior:'smooth'});
 });
 
 document.getElementById('reviewOrderButton').addEventListener('click',()=>{
+  const comentariosHojas = Array.from(
+  document.querySelectorAll('.sheetCommentInput')
+)
+.map((campo, index) => ({
+  hoja: index + 1,
+  comentario: campo.value.trim()
+}))
+.filter(item => item.comentario !== '');
+
+let comentariosHTML = '';
+
+if (comentariosHojas.length) {
+  comentariosHTML = `
+    <h3>Indicaciones especiales por hoja</h3>
+    ${comentariosHojas.map(item => `
+      <p><strong>Hoja ${item.hoja}:</strong> ${item.comentario}</p>
+    `).join('')}
+  `;
+}
+
+document.getElementById('reviewSummaryLines').insertAdjacentHTML(
+  'beforeend',
+  comentariosHTML
+);
 document.getElementById('uploadSection').style.display='none';
 document.getElementById('reviewSection').style.display='block';
 document.getElementById('reviewSection').scrollIntoView({behavior:'smooth'});
