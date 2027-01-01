@@ -1,0 +1,918 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AL Design | From moments to memories</title>
+<style>
+:root{--cream:#f7f3ed;--paper:#fffdf9;--ink:#493b32;--muted:#85796e;--gold:#b49a72;--line:#e8dfd4}
+*{box-sizing:border-box}
+html,body{max-width:100%;overflow-x:clip}
+img,video{max-width:100%}
+img{background:#efe9e0}
+input,select,textarea{max-width:100%}
+.btn{max-width:100%;white-space:normal;text-align:center;line-height:1.35}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.55}
+button,input,select{font:inherit}
+.wrap{max-width:1120px;margin:auto;padding:0 24px}
+.top{padding:22px 0;border-bottom:1px solid var(--line);background:#fffdf9}
+.brand{text-align:center}
+.monogram{font-family:Georgia,serif;font-size:42px;color:#765b47;line-height:1}
+.brandname{font-family:Georgia,serif;letter-spacing:5px;font-size:12px;margin-top:5px}
+.tag{font-size:9px;letter-spacing:2px;color:var(--muted);margin-top:6px}
+.hero{text-align:center;padding:72px 0 58px}
+.eyebrow{text-transform:uppercase;letter-spacing:3px;color:var(--gold);font-size:11px}
+.hero h1{font:normal clamp(34px,6vw,58px)/1.12 Georgia,serif;margin:17px 0}
+.hero p{max-width:610px;margin:auto;color:var(--muted);font-size:15px}
+.btn{display:inline-block;background:var(--ink);color:white;text-decoration:none;border:0;padding:13px 23px;letter-spacing:1px;font-size:11px;text-transform:uppercase;margin-top:25px;cursor:pointer}
+.section{padding:48px 0}
+.section-head{text-align:center;margin-bottom:28px}
+.section-head h2{font:normal 34px Georgia,serif;margin:7px 0}
+.section-head p{color:var(--muted);font-size:14px}
+.catalog{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:14px}
+.size-card{background:var(--paper);border:1px solid var(--line);padding:23px 18px;text-align:center}
+.size-card h3{font:normal 25px Georgia,serif;margin:0 0 9px}
+.price{font:normal 24px Georgia,serif}
+.size-card p{font-size:12px;color:var(--muted);margin:8px 0 0}
+.builder{background:var(--paper);border:1px solid var(--line);padding:clamp(18px,4vw,38px);margin:30px auto 70px;max-width:900px}
+.builder h2{font:normal 32px Georgia,serif;margin:0 0 6px}
+.intro,.muted{color:var(--muted);font-size:13px}
+.step{border-top:1px solid var(--line);padding:24px 0}
+.step h3{font:normal 21px Georgia,serif;margin:0 0 14px}
+.field{margin:13px 0}
+.field label{display:block;font-size:12px;margin-bottom:7px}
+.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);background:white;padding:11px;color:var(--ink)}
+.field textarea{min-height:80px}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:9px}
+.choice{display:flex;gap:9px;align-items:flex-start;border:1px solid var(--line);padding:12px;background:white;font-size:12px}
+.choice input{margin-top:3px}
+.choice strong{display:block;font-size:13px}
+.choice small{color:var(--muted)}
+.subpanel{background:#f8f5f0;border:1px solid var(--line);padding:15px;margin-top:12px}
+.subpanel h4{font:normal 17px Georgia,serif;margin:0 0 10px}
+.swatches{display:flex;flex-wrap:wrap;gap:9px}
+.swatch{width:34px;height:34px;border-radius:50%;border:2px solid white;box-shadow:0 0 0 1px #cfc4b7;cursor:pointer}
+.swatch[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink)}
+.summary{background:#f3eee7;padding:20px;margin-top:20px}
+.summary h3{font:normal 23px Georgia,serif;margin:0 0 12px}
+.line,.total{display:flex;justify-content:space-between;gap:15px;padding:5px 0}
+.line{font-size:13px}
+.total{border-top:1px solid #d8cbbd;margin-top:10px;padding-top:12px;font:normal 25px Georgia,serif}
+.discount{color:#53714e}
+.fine{font-size:11px;color:var(--muted);margin-top:12px}
+.footer{text-align:center;padding:30px 0 45px;color:var(--muted);font-size:11px;letter-spacing:1px}
+.pill{background:#eee7de;padding:4px 8px;font-size:10px}
+@media(max-width:700px){
+.wrap{padding:0 14px}
+.section{padding:34px 0}
+.section-head{margin-bottom:20px}
+.section-head h2{font-size:28px}
+.catalog{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.size-card{padding:16px 10px}
+.size-card h3{font-size:19px}
+.price{font-size:20px}
+.size-card p{font-size:11px}
+.hero{padding:38px 2px 34px!important}
+.hero h1{font-size:31px;line-height:1.18}
+.hero p{font-size:14px}
+.btn{display:block;width:100%;padding:14px 16px}
+.builder{padding:20px 14px;margin:18px auto 44px}
+.builder h2{font-size:27px}
+.step{padding:20px 0}
+.step h3{font-size:19px}
+.field input,.field select,.field textarea{font-size:16px;padding:12px}
+.choices{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.choice{padding:10px 8px;font-size:11.5px;min-width:0}
+.choice strong{font-size:12.5px}
+label.choice{margin:8px 0}
+.subpanel{padding:12px}
+.subpanel img{width:auto!important;max-width:100%!important;height:auto!important;max-height:430px!important;object-fit:contain}
+.interior-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+.interior-grid label{min-width:0;font-size:12px}
+.interior-grid strong{display:block;margin:4px 0 7px;line-height:1.3}
+.interior-grid img{height:105px!important}
+.swatches{gap:10px}
+.swatch{width:42px;height:42px}
+.summary{padding:16px 12px}
+.line{font-size:12.5px}
+.line span:first-child{min-width:0}
+.line span:last-child,.total span:last-child{white-space:nowrap}
+.total{font-size:20px}
+#discountCode{width:100%;border:1px solid var(--line);background:white;padding:12px;color:var(--ink);font-size:16px}
+#extraPhotos{width:100%;border:1px solid var(--line);background:white;padding:12px;color:var(--ink);font-size:16px;margin:8px 0}
+input[type=file]{width:100%;font-size:14px}
+#orderSummary{padding:16px!important}
+.review-total-row{flex-direction:column;align-items:flex-start!important;gap:2px}
+.review-total-row h2{margin:4px 0;font-size:24px}
+.footer{padding:26px 16px 40px;letter-spacing:.5px;line-height:1.7}
+#gallery6{padding:24px 14px 42px!important;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+#gallery6 h2{margin-top:48px;font-size:26px}
+#gallery6>div{grid-template-columns:minmax(0,1fr)!important;gap:14px!important}
+#gallery6 video{width:100%;height:auto;background:#000}
+#gallery6>button{top:10px!important;right:10px!important;padding:11px 14px!important;z-index:2}
+}
+@media(max-width:380px){
+.hero h1{font-size:28px}
+.size-card h3{font-size:17px}
+.price{font-size:18px}
+}
+</style>
+</head>
+<body>
+<section id="inicio" style="width:100%;max-width:1500px;margin:0 auto 0;position:relative;">
+  <img fetchpriority="high" decoding="async"
+    src="https://cdn.jsdelivr.net/gh/AliceHusni/al-design@main/portada-al-design.png"
+    alt="AL Design - From Moments to Memories"
+    style="width:100%;height:auto;display:block;"
+  >
+ 
+</section>
+<main>
+<section class="section wrap">
+<div class="section-head">
+<div class="eyebrow">Nuestra colección</div>
+<h2>Elige tu tamaño</h2>
+<p>Todos nuestros álbumes incluyen 15 hojas.</p>
+</div>
+<div class="catalog" id="catalog"></div>
+<p class="fine" style="text-align:center">Precios expresados en pesos mexicanos (MXN).</p>
+  <div class="hero wrap" style="text-align:center;padding:55px 20px;">
+  <div class="eyebrow">Álbumes personalizados</div>
+  <h1>Historias que merecen<br>quedarse para siempre.</h1>
+  <p>Diseñamos álbumes para conservar tus momentos más especiales. Elige el tamaño, número de fotografías y acabados para cotizar tu álbum.</p>
+  <a class="btn" href="#configurador">CREAR MI ÁLBUM →</a>
+</div>
+</section>
+
+  <section class="wrap" id="configurador">
+<div class="builder">
+<div class="eyebrow">Tu proyecto</div>
+<h2>Configura tu álbum</h2>
+<p class="intro">Selecciona tus preferencias. El precio se actualizará automáticamente.</p>
+<div class="step">
+<h3>01. Tamaño y fotografías</h3>
+<div class="field"><label for="size">Tamaño del álbum</label><select id="size"></select></div>
+<div class="field"><label for="photos">¿Cuántas fotografías quieres incluir?</label><input id="photos" type="number" min="1" max="1000" value="60"></div>
+<p class="muted" id="capacityNote"></p>
+<div class="field"><label for="extraSheets">Hojas adicionales voluntarias</label><input id="extraSheets" type="number" min="0" max="100" value="0"></div>
+<p class="muted">Puedes agregar hojas para que las fotografías tengan más espacio, aunque no hayas llegado al límite incluido.</p>
+<div id="discountNote" class="muted"></div>
+</div>
+<div class="step"><h3>02. Portada</h3><div class="choices" id="coverChoices"></div><div id="coverDetails"></div></div>
+<div class="step"><h3>03. Contraportada</h3><div class="choices" id="backChoices"></div><div id="backDetails"></div></div>
+<div class="step"><h3>04. Lomo</h3><div class="choices" id="spineChoices"></div><div id="spineDetails"></div></div>
+<div class="step">
+  <h3>05. Elige el estilo de tu interior</h3>
+ <p class="muted">Selecciona el diseño que más te guste para las páginas de tu álbum.</p>
+
+<div class="interior-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;">
+
+  <label style="cursor:pointer;">
+    <input type="radio" name="interiorStyle" value="Clásico con fondo de colores" checked>
+    <strong>Clásico con fondo de colores</strong>
+    <img decoding="async" src="https://cdn.jsdelivr.net/gh/AliceHusni/al-design@main/lbum_cl_sico_con_collage_colorido.jpg" style="width:100%;height:160px;object-fit:contain;border-radius:8px;">
+  </label>
+
+  <label style="cursor:pointer;">
+    <input type="radio" name="interiorStyle" value="Clásico con cubos">
+    <strong>Clásico con cubos</strong>
+    <img decoding="async" src="https://cdn.jsdelivr.net/gh/AliceHusni/al-design@main/lbum_cl_sico_de_LEGOLAND.jpg" style="width:100%;height:160px;object-fit:contain;border-radius:8px;">
+  </label>
+
+  <label style="cursor:pointer;">
+    <input type="radio" name="interiorStyle" value="Blanco clásico">
+    <strong>Blanco clásico</strong>
+    <img decoding="async" src="https://cdn.jsdelivr.net/gh/AliceHusni/al-design@main/lbum_familiar_entre_globos_pastel.jpg" style="width:100%;height:160px;object-fit:contain;border-radius:8px;">
+  </label>
+
+  <label style="cursor:pointer;">
+    <input type="radio" name="interiorStyle" value="Scrapbook divertido">
+    <strong>Scrapbook divertido</strong>
+    <img decoding="async" src="https://cdn.jsdelivr.net/gh/AliceHusni/al-design@main/lbum_familiar__recuerdos_de_viaje.jpg" style="width:100%;height:160px;object-fit:contain;border-radius:8px;">
+  </label>
+
+  <label style="cursor:pointer;">
+    <input type="radio" name="interiorStyle" value="Elegante con movimiento">
+    <strong>Elegante con movimiento</strong>
+    <img decoding="async" src="https://cdn.jsdelivr.net/gh/AliceHusni/al-design@main/Elegante_movimiento_en_el_jard_n.jpg" style="width:100%;height:160px;object-fit:contain;border-radius:8px;">
+  </label>
+
+</div>
+</div>
+  <div class="step">
+<h3>06. Color de vinipiel</h3>
+<p class="muted">El mismo muestrario se utiliza en portada, contraportada y lomo.</p>
+<div class="swatches" id="swatches"></div>
+<div class="fine" id="swatchLabel">Selecciona un color.</div>
+<p class="fine">Colores de referencia. Los tonos pueden variar ligeramente según la pantalla y la iluminación.</p>
+</div>
+<div class="summary">
+<h3>Resumen de tu cotización</h3>
+<div id="summaryLines"></div>
+<div class="total"><span>Total estimado</span><span id="total">$0</span></div>
+<div class="fine">Para empezar a producir tu álbum se requiere el anticipo del 50% del total. Al final verás los datos para depositar.</div>
+<button class="btn" type="button" id="continuePhotos">Continuar a subir mis fotografías →</button>
+</div>
+</div>
+</section>
+
+<section class="wrap" id="uploadSection" style="display:none;">
+<div class="builder">
+<div class="eyebrow">Tu álbum</div>
+<h2>Sube tus fotografías</h2>
+<p class="intro">Ahora puedes cargar las fotografías que formarán parte de tu álbum.</p>
+<div class="step">
+<h3>01. ¿Cómo quieres organizar tus fotografías?</h3>
+<label class="choice"><input type="radio" name="uploadMode" value="together" checked><span>Todas juntas</span></label>
+<p class="fine">Si subes todas las fotografías juntas, no se respetará un orden específico dentro del álbum.</p>
+<label class="choice"><input type="radio" name="uploadMode" value="sheets"><span>Organizadas por hoja</span></label>
+<p class="fine">Podrás elegir qué fotografías van en cada hoja y dejar hojas vacías si lo deseas.</p>
+</div>
+<div class="step">
+<h3>02. Tus fotografías interiores</h3>
+<p id="photoCounter">Fotografías seleccionadas: 0</p>
+<p id="photoRemaining">Fotografías disponibles: pendientes de configuración</p>
+<div id="extraPhotoOptions" style="display:none;margin:18px 0;padding:18px;border:1px solid #e8dfd4;">
+<h3>¿Quieres subir más fotografías?</h3>
+<p class="muted">Llegaste al límite de fotografías de tu álbum. Indica cuántas más deseas agregar.</p>
+<label for="extraPhotos">Fotografías adicionales</label>
+<input id="extraPhotos" type="number" min="1" value="1">
+<button class="btn" type="button" id="addExtraPhotos">Ajustar mi álbum</button>
+</div>
+<div id="togetherUpload"><input type="file" id="interiorPhotos" accept="image/*" multiple></div>
+<div id="sheetUploads" style="display:none;">
+<h3>Organiza tus fotografías por hoja</h3>
+<div id="sheetsContainer"></div>
+</div>
+<div id="coverUploadFinal" style="display:none;margin-top:25px">
+<h3>Fotografías de portada</h3>
+<input type="file" id="coverFinalFiles" accept="image/*" multiple>
+<div id="coverFinalPreview"></div>
+</div>
+<div id="backUploadFinal" style="display:none;margin-top:25px">
+<h3>Fotografía de contraportada</h3>
+<input type="file" id="backFinalFiles" accept="image/*">
+<div id="backFinalPreview"></div>
+</div>
+<div style="text-align:center;margin-top:35px;">
+<button class="btn" type="button" id="reviewOrderButton">REVISAR MI PEDIDO →</button>
+</div>
+</div>
+</div>
+</section>
+
+<section class="wrap" id="reviewSection" style="display:none;">
+<div class="builder">
+<div class="eyebrow">AL DESIGN</div>
+<h2>Revisa tu pedido</h2>
+<p class="intro">Ya casi terminamos. Déjanos tus datos para preparar tu álbum.</p>
+<div class="step">
+<h3>01. Tus datos</h3>
+<div class="field"><label for="clientName">Nombre completo</label><input id="clientName" type="text" placeholder="Tu nombre completo"></div>
+<div class="field"><label for="clientPhone">Teléfono / WhatsApp</label><input id="clientPhone" type="tel" placeholder="Tu teléfono"></div>
+<div class="field"><label for="clientEmail">Correo electrónico</label><input id="clientEmail" type="email" placeholder="Tu correo"></div>
+</div>
+<div class="step">
+<h3>02. Dirección de entrega</h3>
+<div class="field"><label for="clientStreet">Calle y número</label><input id="clientStreet" type="text"></div>
+<div class="field"><label for="clientColony">Colonia</label><input id="clientColony" type="text"></div>
+<div class="field"><label for="clientZip">Código postal</label><input id="clientZip" type="text"></div>
+<div class="field"><label for="clientCity">Ciudad</label><input id="clientCity" type="text"></div>
+<div class="field"><label for="clientState">Estado</label><input id="clientState" type="text"></div>
+<div class="field"><label for="clientReferences">Referencias de entrega</label><textarea id="clientReferences"></textarea></div>
+</div>
+<div class="step">
+<h3>03. Código de descuento</h3>
+<input id="discountCode" type="text" placeholder="Si tienes un código, escríbelo aquí">
+<p id="discountStatus" class="fine">Introduce tu código personal para obtener tu descuento.</p>
+</div>
+<div class="step" id="orderSummary" style="margin-top:30px;padding:25px;background:#f3eee7;">
+<h3>04. Resumen de tu álbum</h3>
+<div id="reviewSummaryLines"></div>
+<hr>
+<div class="review-total-row" style="display:flex;justify-content:space-between;align-items:center;">
+<h2>Total de tu pedido</h2>
+<h2 id="reviewTotal">$0</h2>
+</div>
+<p id="reviewDiscountNote" class="fine"></p>
+</div>
+<div class="step" id="paymentSection">
+<h3>05. Anticipo para empezar tu álbum</h3>
+<p class="muted">Para empezar a producir tu álbum necesitamos el <strong>anticipo del 50% del total</strong>. Deposita o transfiere a esta cuenta y mándanos tu comprobante por WhatsApp. El resto se paga al entregar.</p>
+<div class="subpanel" style="text-align:left">
+<div class="line"><span>Total de tu pedido</span><span id="payTotal">$0</span></div>
+<div class="line"><span><strong>Anticipo 50%</strong></span><span id="payDeposit"><strong>$0</strong></span></div>
+<hr>
+<div class="line"><span>Banco</span><span>Transfer</span></div>
+<div class="line"><span>Titular</span><span>Alicia Martinez</span></div>
+<div class="line"><span>CLABE</span><span id="clabeText" style="font-weight:700;letter-spacing:1px">684180344000038883</span></div>
+<button class="btn" type="button" id="copyClabe" style="margin-top:12px">Copiar CLABE</button>
+<span id="copyClabeOk" class="fine" style="margin-left:10px"></span>
+</div>
+<div class="field"><label for="clientComments">Comentarios adicionales (opcional)</label><textarea id="clientComments" placeholder="Cuéntanos cualquier detalle especial de tu álbum"></textarea></div>
+<a class="btn" id="whatsappReceipt" href="#" target="_blank" rel="noopener" style="background:#53714e">Enviar comprobante por WhatsApp</a>
+<p class="fine">Primero envía tu pedido con el botón de abajo para que recibamos tus fotografías; después mándanos el comprobante del anticipo por WhatsApp indicando tu nombre.</p>
+</div>
+<div style="text-align:center;margin-top:10px">
+<button class="btn" type="button" id="submitOrderButton" style="font-size:14px;padding:17px 34px">ENVIAR MI PEDIDO →</button>
+<div id="submitProgressWrap" style="display:none;max-width:520px;margin:18px auto 0;text-align:left">
+<progress id="submitProgress" max="100" value="0" style="width:100%;height:16px"></progress>
+<p id="submitStatus" class="muted" style="text-align:center"></p>
+</div>
+<p id="submitError" class="fine" style="display:none;color:#9b4a43;font-size:13px"></p>
+<div id="submitDone" class="subpanel" style="display:none;text-align:center">
+<h3 style="font:normal 24px Georgia,serif;margin:6px 0">¡Pedido enviado!</h3>
+<p class="muted">Tu folio es <strong id="orderFolio"></strong>. Guarda este folio.</p>
+<p class="muted">Ahora deposita tu anticipo y mándanos el comprobante por WhatsApp para empezar a producir tu álbum.</p>
+</div>
+</div>
+</div>
+</section>
+
+<footer class="footer">AL DESIGN · FROM MOMENTS TO MEMORIES</footer>
+
+<script>
+// ============================================================
+// CONFIGURACIÓN AL DESIGN — pega aquí la URL de tu Worker
+// Ejemplo: const AL_DESIGN_API_URL='https://al-design-pedidos.tu-cuenta.workers.dev';
+// ============================================================
+const AL_DESIGN_API_URL='https://al-design-pedidos.alhusnisaad.workers.dev';
+const AL_DESIGN_WHATSAPP='525519635688';
+const products={
+'6':{price:1900,base:60,free:10,per:8,sheet:150,discount:null},
+'8':{price:2800,base:100,free:20,per:15,sheet:150,discount:50},
+'10':{price:3300,base:130,free:30,per:20,sheet:200,discount:65},
+'12':{price:4000,base:150,free:30,per:20,sheet:200,discount:75},
+'14':{price:4900,base:180,free:30,per:20,sheet:200,discount:90}
+};
+const fmt=n=>new Intl.NumberFormat('es-MX',{style:'currency',currency:'MXN',maximumFractionDigits:0}).format(n);
+const catalog=document.getElementById('catalog');
+const size=document.getElementById('size');
+Object.entries(products).forEach(([inch,p])=>{
+catalog.insertAdjacentHTML('beforeend',`<article class="size-card" onclick="openGallery('${inch}')" style="cursor:pointer"><h3>${inch} pulgadas</h3><div class="price">${fmt(p.price)}</div><p>Hasta ${p.base+p.free} fotografías</p><p>15 hojas incluidas</p><p style="color:#98734d;font-size:13px">Ver ejemplos de álbumes ↗</p></article>`);
+size.insertAdjacentHTML('beforeend',`<option value="${inch}">${inch} pulgadas — ${fmt(p.price)}</option>`);
+});
+size.value='6';
+const options={
+cover:[['vinyl','Vinipiel lisa','Incluida',0],['photo','Fotografía impresa','Incluida',0],['engrave','Vinipiel con grabado en caliente','+$350',350],['acrylic','Acrílico','+$850',850]],
+back:[['vinyl','Vinipiel lisa','Incluida',0],['photo','Fotografía impresa','+$150',150],['engrave','Vinipiel con grabado en caliente','+$350',350],['acrylic','Acrílico','+$850',850]],
+spine:[['vinyl','Vinipiel lisa','Incluida',0],['engrave','Vinipiel con grabado','+$350',350]]
+};
+function renderChoices(key,id){
+document.getElementById(id).innerHTML=options[key].map((o,i)=>`<label class="choice"><input type="radio" name="${key}" value="${o[0]}" ${i===0?'checked':''}><span><strong>${o[1]}</strong><small>${o[2]}</small></span></label>`).join('');
+}
+renderChoices('cover','coverChoices');
+renderChoices('back','backChoices');
+renderChoices('spine','spineChoices');
+const swatches=[['Negro','#29282a'],['Azul marino','#29394f'],['Gris','#858585'],['Café','#68504b'],['Rosa fuerte','#ed477b'],['Rosa claro','#e8b5b9'],['Azul turquesa','#39b9b5'],['Azul bebé','#dce8ed']];
+let selectedColor='Arena';
+document.getElementById('swatches').innerHTML=swatches.map(([name,color],i)=>`<button class="swatch" type="button" title="${name}" aria-label="${name}" aria-pressed="${i===0}" style="background:${color}" data-name="${name}"></button>`).join('');
+document.getElementById('swatches').addEventListener('click',e=>{
+const b=e.target.closest('button.swatch');if(!b)return;
+selectedColor=b.dataset.name;
+document.querySelectorAll('.swatch').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+document.getElementById('swatchLabel').textContent='Color seleccionado: '+selectedColor;
+});
+function selected(key){return document.querySelector(`input[name="${key}"]:checked`).value}
+function textField(id,label){return `<div class="field"><label for="${id}">${label}</label><input type="text" id="${id}" placeholder="Escribe aquí"></div>`}
+function selectField(id,label,values){return `<div class="field"><label for="${id}">${label}</label><select id="${id}">${values.map(v=>`<option>${v}</option>`).join('')}</select></div>`}
+function engravePanel(prefix,title){
+return `<div class="subpanel"><h4>Grabado en caliente · ${title}</h4><p class="muted">El grabado se realiza en caliente. El tono puede variar dependiendo del color de la vinipiel seleccionada.</p>${textField(prefix+'Text','Texto para grabar')}${selectField(prefix+'Font','Tipo de letra',['Normal','Cursiva'])}${selectField(prefix+'Size','Tamaño',['Chico','Mediano','Grande'])}${selectField(prefix+'Place','Ubicación',['Arriba','Abajo','En medio','Esquinado'])}</div>`;
+}
+function renderDetails(){
+const cover=selected('cover'),back=selected('back'),spine=selected('spine');
+const coverBox=document.getElementById('coverDetails');
+const backBox=document.getElementById('backDetails');
+const spineBox=document.getElementById('spineDetails');
+coverBox.innerHTML='';backBox.innerHTML='';spineBox.innerHTML='';
+if(cover==='vinyl'){
+coverBox.innerHTML='<div class="subpanel"><h4>Ejemplo de vinipiel lisa</h4><img decoding="async" src="https://cdn.jsdelivr.net/gh/AliceHusni/al-design@main/Tres__lbumes_sobre_m_rmol_beige.jpg" alt="Ejemplo de vinipiel lisa" style="width:220px;height:180px;object-fit:contain;display:block;margin:12px auto;border:1px solid #e8dfd4;"></div>';
+}
+if(back==='vinyl'){
+backBox.innerHTML='<div class="subpanel"><h4>Ejemplo de vinipiel lisa</h4><img decoding="async" src="https://cdn.jsdelivr.net/gh/AliceHusni/al-design@main/Tres__lbumes_sobre_m_rmol_beige.jpg" alt="Ejemplo de vinipiel lisa" style="width:220px;height:180px;object-fit:contain;display:block;margin:12px auto;border:1px solid #e8dfd4;"></div>';
+}
+if(spine==='vinyl'){
+spineBox.innerHTML='<div class="subpanel"><h4>Ejemplo de vinipiel lisa</h4><img decoding="async" src="https://cdn.jsdelivr.net/gh/AliceHusni/al-design@main/Tres__lbumes_sobre_m_rmol_beige.jpg" alt="Ejemplo de vinipiel lisa" style="width:220px;height:180px;object-fit:contain;display:block;margin:12px auto;border:1px solid #e8dfd4;"></div>';
+}
+if(cover==='acrylic'){
+coverBox.innerHTML='<div class="subpanel"><h4>Ejemplo de portada de acrílico</h4><img decoding="async" src="https://cdn.jsdelivr.net/gh/AliceHusni/al-design@main/portada-acrilico.jpg" alt="Ejemplo de portada de acrílico" style="width:220px;height:180px;object-fit:contain;display:block;margin:12px auto;border:1px solid #e8dfd4;"></div>';
+}
+if(back==='acrylic'){
+backBox.innerHTML='<div class="subpanel"><h4>Ejemplo de contraportada de acrílico</h4><img decoding="async" src="https://cdn.jsdelivr.net/gh/AliceHusni/al-design@main/portada-acrilico.jpg" alt="Ejemplo de contraportada de acrílico" style="width:220px;height:180px;object-fit:contain;display:block;margin:12px auto;border:1px solid #e8dfd4;"></div>';
+}
+if(cover==='photo'){
+coverBox.innerHTML=`
+<div class="subpanel">
+<h4>Diseño de portada fotográfica</h4>
+<div class="choices">
+<label class="choice"><input type="radio" name="photoDesign" value="Una fotografía" checked><span>Una fotografía</span></label>
+<label class="choice"><input type="radio" name="photoDesign" value="Dos fotografías"><span>Dos fotografías</span></label>
+<label class="choice"><input type="radio" name="photoDesign" value="Tres fotografías"><span>Tres fotografías</span></label>
+<label class="choice"><input type="radio" name="photoDesign" value="Diseño especial personalizado"><span>Diseño especial personalizado</span></label>
+</div>
+<div id="photoExample"></div>
+${textField('coverTitle','¿Qué quieres que diga el título de tu portada?')}
+</div>`;
+const showPhotoExample=()=>{
+const chosen=coverBox.querySelector('input[name="photoDesign"]:checked').value;
+const examples={
+'Una fotografía':'https://cdn.jsdelivr.net/gh/AliceHusni/al-design@main/832eeb4e-1a40-4d75-bb86-3a01a571c4c4_2.JPG',
+'Dos fotografías':'https://cdn.jsdelivr.net/gh/AliceHusni/al-design@main/dosfotos.jpg',
+'Tres fotografías':'https://cdn.jsdelivr.net/gh/AliceHusni/al-design@main/tresfotos.jpg',
+'Diseño especial personalizado':'https://cdn.jsdelivr.net/gh/AliceHusni/al-design@main/Portada_rosa_con_rostro_difuminado.jpg'
+};
+coverBox.querySelector('#photoExample').innerHTML='<img decoding="async" src="'+examples[chosen]+'" style="width:100%;max-width:350px;height:auto;display:block;margin:15px auto;border:1px solid #e8dfd4;">';
+};
+coverBox.querySelectorAll('input[name="photoDesign"]').forEach(input=>input.addEventListener('change',showPhotoExample));
+showPhotoExample();
+}
+if(cover==='engrave'){
+coverBox.innerHTML=engravePanel('cover','Portada')+'<div class="subpanel"><h4>Ejemplo de vinipiel con grabado en caliente</h4><img decoding="async" src="https://cdn.jsdelivr.net/gh/AliceHusni/al-design@main/IMG_5648.jpg" alt="Ejemplo de vinipiel con grabado en caliente" style="width:220px;height:180px;object-fit:contain;display:block;margin:12px auto;border:1px solid #e8dfd4;"></div>';
+}
+if(back==='engrave')backBox.innerHTML=engravePanel('back','Contraportada');
+if(spine==='engrave'){
+spineBox.innerHTML=`<div class="subpanel"><h4>Grabado del lomo</h4><p class="muted">El grabado se realiza en caliente. El tono puede variar dependiendo del color de la vinipiel seleccionada.</p>${textField('spineText','Texto para el lomo')}${selectField('spineFont','Tipo de letra',['Normal','Cursiva'])}${selectField('spinePlace','Ubicación',['Arriba','En medio','Abajo'])}</div>`;
+}
+}
+['cover','back','spine'].forEach(k=>document.getElementById(k+'Choices').addEventListener('change',()=>{renderDetails();update();}));
+
+const promoCodes={'ALICE10':0.10,'CLIENTE15':0.15,'VIP20':0.20};
+
+function update(){
+const p=products[size.value];
+const photos=Math.max(1,Math.floor(Number(document.getElementById('photos').value)||1));
+const vol=Math.max(0,Math.floor(Number(document.getElementById('extraSheets').value)||0));
+const automatic=Math.ceil(Math.max(0,photos-(p.base+p.free))/p.per);
+const sheets=automatic+vol;
+const eligible=p.discount!==null&&photos<=p.discount;
+const cover=options.cover.find(x=>x[0]===selected('cover'));
+const back=options.back.find(x=>x[0]===selected('back'));
+const spine=options.spine.find(x=>x[0]===selected('spine'));
+const extras=cover[3]+back[3]+spine[3];
+const sheetCost=sheets*p.sheet;
+const subtotal=p.price+sheetCost+extras;
+const enteredCode=document.getElementById('discountCode').value.trim().toUpperCase();
+const promoRate=promoCodes[enteredCode]||0;
+const discountRate=Math.max(eligible?0.10:0,promoRate);
+const discount=subtotal*discountRate;
+const discountStatus=document.getElementById('discountStatus');
+if(enteredCode){
+discountStatus.textContent=promoRate?'¡Código aplicado! '+Math.round(promoRate*100)+'% de descuento.':'Código no válido. Revisa que esté escrito correctamente.';
+}else{
+discountStatus.textContent='Introduce tu código personal para obtener tu descuento.';
+}
+const total=subtotal-discount;
+document.getElementById('capacityNote').textContent=`Este tamaño incluye ${p.base} fotografías base y ${p.free} fotografías adicionales sin costo (máximo ${p.base+p.free}) dentro de las 15 hojas. Capacidad de referencia: ${p.per} fotografías por hoja.`;
+document.getElementById('discountNote').innerHTML=p.discount===null?'Este tamaño no participa en el descuento del 10%.':`Descuento del 10% ${eligible?'<span class="pill">Aplicado</span>':'<span class="pill">No aplica</span>'}: disponible con hasta ${p.discount} fotografías. Se calcula sobre el subtotal completo.`;
+const rows=[['Álbum '+size.value+' pulgadas',p.price],['Hojas adicionales automáticas ('+automatic+')',automatic*p.sheet],['Hojas adicionales voluntarias ('+vol+')',vol*p.sheet],['Acabados seleccionados',extras]];
+document.getElementById('summaryLines').innerHTML=rows.filter(r=>r[1]!==0||r[0].startsWith('Álbum')).map(r=>`<div class="line"><span>${r[0]}</span><span>${fmt(r[1])}</span></div>`).join('')+(discountRate>0?`<div class="line discount"><span>Descuento ${Math.round(discountRate*100)}%</span><span>−${fmt(discount)}</span></div>`:'');
+document.getElementById('total').textContent=fmt(total);
+const reviewLines=document.getElementById('reviewSummaryLines');
+if(reviewLines){
+reviewLines.innerHTML=document.getElementById('summaryLines').innerHTML;
+document.getElementById('reviewTotal').textContent=fmt(total);
+document.getElementById('reviewDiscountNote').textContent=discountRate>0?'Descuento aplicado: '+Math.round(discountRate*100)+'%.':'No se ha aplicado un código promocional.';
+}
+const deposit=Math.round(total/2);
+document.getElementById('payTotal').textContent=fmt(total);
+document.getElementById('payDeposit').innerHTML='<strong>'+fmt(deposit)+'</strong>';
+const clientName=(document.getElementById('clientName').value||'').trim();
+const waText='Hola AL Design, soy '+(clientName||'una clienta')+'. Te envío el comprobante de mi anticipo de '+fmt(deposit)+' MXN (50% de mi pedido de '+fmt(total)+' MXN).';
+document.getElementById('whatsappReceipt').href='https://wa.me/'+AL_DESIGN_WHATSAPP+'?text='+encodeURIComponent(waText);
+window.__alDesignTotal=total;window.__alDesignDeposit=deposit;
+window.__alDesignCalc={subtotal:subtotal,discount:discount,discountRate:discountRate,automatic:automatic,vol:vol,totalSheets:15+automatic+vol};
+}
+
+size.addEventListener('change',update);
+document.getElementById('discountCode').addEventListener('input',update);
+['photos','extraSheets'].forEach(id=>document.getElementById(id).addEventListener('input',update));
+renderDetails();
+update();
+
+const interiorPhotos=document.getElementById('interiorPhotos');
+
+function updatePhotoCounter(){
+const limit=Math.max(1,Number(document.getElementById('photos').value)||1);
+const mode=document.querySelector('input[name="uploadMode"]:checked')?.value||'together';
+const sheetCards=document.querySelectorAll('#sheetsContainer .subpanel');
+const count=mode==='sheets'?Array.from(sheetCards).reduce((sum,card)=>sum+(card._selectedFiles||[]).length,0):interiorPhotos.files.length;
+document.getElementById('photoCounter').textContent='Fotografías seleccionadas: '+count+' de '+limit;
+document.getElementById('photoRemaining').textContent=count<limit?'Fotografías disponibles: '+(limit-count):count===limit?'Llegaste al límite de fotografías.':'Te pasaste de fotos por '+(count-limit)+'. ¿Quieres aumentar la cantidad de fotos de tu álbum?';
+document.getElementById('extraPhotoOptions').style.display=count>=limit?'block':'none';
+if(count>limit)document.getElementById('extraPhotos').value=count-limit;
+}
+
+function renderSheetThumbs(card){
+const area=card.querySelector('.photoThumbs');
+area.innerHTML='';
+(card._selectedFiles||[]).forEach((file,index)=>{
+const url=URL.createObjectURL(file);
+const thumb=document.createElement('div');
+thumb.style.cssText='position:relative;width:65px;height:65px;';
+const img=document.createElement('img');
+img.src=url;img.alt='Fotografía '+(index+1);
+img.style.cssText='width:65px;height:65px;object-fit:cover;border-radius:5px;';
+const remove=document.createElement('button');
+remove.type='button';remove.textContent='×';
+remove.style.cssText='position:absolute;top:-7px;right:-7px;background:#8b514b;color:white;border:0;border-radius:50%;width:21px;height:21px;cursor:pointer;font-size:16px;';
+thumb.appendChild(img);thumb.appendChild(remove);area.appendChild(thumb);
+remove.addEventListener('click',()=>{
+card._selectedFiles.splice(index,1);
+const dt=new DataTransfer();
+card._selectedFiles.forEach(f=>dt.items.add(f));
+card.querySelector('.sheetPhotoInput').files=dt.files;
+renderSheetThumbs(card);updatePhotoCounter();
+});
+});
+}
+
+function renderSheets(){
+const p=products[size.value];
+const photos=Math.max(1,Number(document.getElementById('photos').value)||1);
+const extra=Math.max(0,Number(document.getElementById('extraSheets').value)||0);
+const automatic=Math.ceil(Math.max(0,photos-(p.base+p.free))/p.per);
+const totalSheets=15+automatic+extra;
+const container=document.getElementById('sheetsContainer');
+while(container.children.length<totalSheets){
+const i=container.children.length+1;
+const card=document.createElement('div');
+card.className='subpanel';card.style.margin='12px 0';card.style.padding='18px';card._selectedFiles=[];
+card.innerHTML='<h4>Hoja '+i+'</h4><p class="muted">Sube aquí las fotografías que quieras para esta hoja.</p><input class="sheetPhotoInput" type="file" accept="image/*" multiple><div class="photoThumbs" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;"></div>';
+card.insertAdjacentHTML('beforeend', `
+  <div style="margin-top:18px;padding-top:14px;border-top:1px solid #e8dfd5;">
+    <label style="display:block;font-weight:600;margin-bottom:7px;">
+      Comentarios para esta hoja
+    </label>
+    <p style="font-size:13px;color:#887b70;margin:0 0 9px;">
+      Cuéntanos cómo te gustaría diseñar esta hoja: ubicaciones, frases,
+      fotografías más grandes o cualquier detalle especial.
+    </p>
+    <textarea
+      class="sheetCommentInput"
+      placeholder="Escribe aquí tus indicaciones para esta hoja..."
+      rows="3"
+      style="width:100%;box-sizing:border-box;padding:12px;border:1px solid #ddd2c6;border-radius:8px;font:inherit;resize:vertical;"
+    ></textarea>
+  </div>
+`);
+  container.appendChild(card);
+const input=card.querySelector('.sheetPhotoInput');
+input.addEventListener('change',()=>{
+const newFiles=Array.from(input.files);
+card._selectedFiles=card._selectedFiles.concat(newFiles);
+const dt=new DataTransfer();
+card._selectedFiles.forEach(file=>dt.items.add(file));
+input.files=dt.files;
+renderSheetThumbs(card);updatePhotoCounter();
+});
+}
+updatePhotoCounter();
+}
+
+function enablePhotoRemoval(inputId,previewId){
+const input=document.getElementById(inputId);
+const preview=document.getElementById(previewId);
+input.addEventListener('change',()=>{
+preview.innerHTML='';
+Array.from(input.files).forEach((file,index)=>{
+const item=document.createElement('div');
+item.style.display='inline-block';item.style.margin='10px';item.style.position='relative';
+const img=document.createElement('img');
+img.src=URL.createObjectURL(file);
+img.style.cssText='width:85px;height:85px;object-fit:cover;display:block;';
+const remove=document.createElement('button');
+remove.type='button';remove.textContent='×';
+remove.style.cssText='position:absolute;top:-10px;right:-10px;width:30px;height:30px;border:0;border-radius:50%;background:#9b625f;color:white;font-size:24px;line-height:25px;cursor:pointer;';
+remove.onclick=()=>{
+const transfer=new DataTransfer();
+Array.from(input.files).forEach((f,i)=>{if(i!==index)transfer.items.add(f);});
+input.files=transfer.files;
+input.dispatchEvent(new Event('change'));
+};
+item.appendChild(img);item.appendChild(remove);preview.appendChild(item);
+});
+});
+}
+
+enablePhotoRemoval('coverFinalFiles','coverFinalPreview');
+enablePhotoRemoval('backFinalFiles','backFinalPreview');
+interiorPhotos.addEventListener('change',updatePhotoCounter);
+
+document.querySelectorAll('input[name="uploadMode"]').forEach(input=>{
+input.addEventListener('change',()=>{
+const mode=document.querySelector('input[name="uploadMode"]:checked')?.value||'together';
+document.getElementById('togetherUpload').style.display=mode==='together'?'block':'none';
+document.getElementById('sheetUploads').style.display=mode==='sheets'?'block':'none';
+if(mode==='sheets')renderSheets();else updatePhotoCounter();
+});
+});
+
+size.addEventListener('change',()=>{
+updatePhotoCounter();
+if(document.querySelector('input[name="uploadMode"]:checked').value==='sheets')renderSheets();
+});
+document.getElementById('photos').addEventListener('input',()=>{
+if(document.querySelector('input[name="uploadMode"]:checked').value==='sheets')renderSheets();else updatePhotoCounter();
+});
+document.getElementById('extraSheets').addEventListener('input',()=>{
+if(document.querySelector('input[name="uploadMode"]:checked').value==='sheets')renderSheets();
+});
+
+document.getElementById('addExtraPhotos').addEventListener('click',()=>{
+const current=Number(document.getElementById('photos').value)||1;
+const additional=Math.max(1,Number(document.getElementById('extraPhotos').value)||1);
+document.getElementById('photos').value=current+additional;
+update();renderSheets();updatePhotoCounter();
+});
+
+document.getElementById('continuePhotos').addEventListener('click',()=>{
+document.getElementById('uploadSection').style.display='block';
+document.getElementById('coverUploadFinal').style.display=selected('cover')==='photo'?'block':'none';
+document.getElementById('backUploadFinal').style.display=selected('back')==='photo'?'block':'none';
+document.getElementById('uploadSection').scrollIntoView({behavior:'smooth'});
+});
+
+document.getElementById('reviewOrderButton').addEventListener('click',()=>{
+  const comentariosHojas = Array.from(
+  document.querySelectorAll('.sheetCommentInput')
+)
+.map((campo, index) => ({
+  hoja: index + 1,
+  comentario: campo.value.trim()
+}))
+.filter(item => item.comentario !== '');
+
+let comentariosHTML = '';
+
+if (comentariosHojas.length) {
+  comentariosHTML = `
+    <h3>Indicaciones especiales por hoja</h3>
+    ${comentariosHojas.map(item => `
+      <p><strong>Hoja ${item.hoja}:</strong> ${item.comentario}</p>
+    `).join('')}
+  `;
+}
+
+document.getElementById('reviewSummaryLines').insertAdjacentHTML(
+  'beforeend',
+  comentariosHTML
+);
+document.getElementById('uploadSection').style.display='none';
+document.getElementById('reviewSection').style.display='block';
+document.getElementById('reviewSection').scrollIntoView({behavior:'smooth'});
+});
+function openGallery(inch){
+  const old=document.getElementById('gallery6');
+  if(old) old.remove();
+
+  const gallery=document.createElement('div');
+  gallery.id='gallery6';
+
+  const videoCounts={
+    '6':4,
+    '8':8,
+    '10':11,
+    '12':2,
+    '14':2
+  };
+
+  const total=videoCounts[String(inch)] || 0;
+
+  gallery.style.cssText='position:fixed;inset:0;background:rgba(35,25,18,.92);z-index:9999;overflow:auto;padding:35px 20px;color:white;text-align:center;';
+
+  gallery.innerHTML=`
+    <button onclick="closeGallery()"
+      style="position:fixed;top:15px;right:20px;background:#fff;color:#382719;border:0;padding:12px 18px;cursor:pointer;">
+      CERRAR ×
+    </button>
+
+    <h2>Álbum de ${inch} pulgadas</h2>
+    <p>Conoce nuestros álbumes</p>
+<img decoding="async"
+  src="https://cdn.jsdelivr.net/gh/AliceHusni/al-design@main/${({6:'6_pulgadas.jpg',8:'8_pulgadas.png',10:'10_pulgadas.jpg',12:'12_pulgadas.png',14:'14_pulgadas.jpg'})[inch]}"
+  alt="Álbum de ${inch} pulgadas"
+  style="display:block;width:100%;max-width:650px;height:auto;object-fit:contain;margin:25px auto;border-radius:10px;"
+>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;max-width:1100px;margin:25px auto;">
+      ${Array.from({length:total},(_,i)=>`
+        <video controls playsinline preload="metadata"
+          style="width:100%;border-radius:8px;"
+          src="https://cdn.jsdelivr.net/gh/AliceHusni/al-design@main/album-${inch}-video${i+1}.mp4">
+        </video>
+      `).join('')}
+    </div>
+  `;
+
+  document.body.appendChild(gallery);
+  document.body.style.overflow='hidden';
+}
+function closeGallery(){
+  const g=document.getElementById('gallery6');
+  if(g) g.remove();
+  document.body.style.overflow='';
+}
+</script>
+<script>
+// ===== AL DESIGN: envío real del pedido al panel =====
+(function(){
+const $=id=>document.getElementById(id);
+const val=id=>{const e=$(id);return e?e.value.trim():'';};
+let pending=null; // {orderId, uploadToken, folio, doneBatches:Set, batches}
+
+$('copyClabe').addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText($('clabeText').textContent.trim());
+    $('copyClabeOk').textContent='CLABE copiada ✓';}
+  catch(e){$('copyClabeOk').textContent='Copia la CLABE manualmente, por favor.';}
+});
+$('clientName').addEventListener('input',()=>{if(typeof update==='function')update();});
+
+function optionLabel(key){
+  const v=selected(key);
+  const found=options[key].find(x=>x[0]===v);
+  return found?found[1]:v;
+}
+function engraveText(prefix){
+  if(!$(prefix+'Text'))return '';
+  const parts=['Texto: '+val(prefix+'Text')];
+  if($(prefix+'Font'))parts.push('Letra: '+val(prefix+'Font'));
+  if($(prefix+'Size'))parts.push('Tamaño: '+val(prefix+'Size'));
+  if($(prefix+'Place'))parts.push('Ubicación: '+val(prefix+'Place'));
+  return parts.join(' · ');
+}
+function collectFiles(){
+  const files=[]; // {path, file}
+  const mode=document.querySelector('input[name="uploadMode"]:checked')?.value||'together';
+  const pad=n=>String(n).padStart(3,'0');
+  if(mode==='sheets'){
+    document.querySelectorAll('#sheetsContainer > .subpanel').forEach((card,i)=>{
+      const folder='hoja-'+String(i+1).padStart(2,'0');
+      (card._selectedFiles||[]).forEach((file,j)=>{
+        files.push({path:folder+'/'+pad(j+1)+'-'+file.name,file});
+      });
+    });
+  }else{
+    Array.from($('interiorPhotos').files).forEach((file,j)=>{
+      files.push({path:'todas-juntas/'+pad(j+1)+'-'+file.name,file});
+    });
+  }
+  Array.from($('coverFinalFiles').files).forEach((file,j)=>{
+    files.push({path:'portada/'+pad(j+1)+'-'+file.name,file});
+  });
+  Array.from($('backFinalFiles').files).forEach((file,j)=>{
+    files.push({path:'contraportada/'+pad(j+1)+'-'+file.name,file});
+  });
+  return {mode,files};
+}
+function collectMeta(){
+  update();
+  const calc=window.__alDesignCalc||{};
+  const mode=document.querySelector('input[name="uploadMode"]:checked')?.value||'together';
+  const sheetComments=Array.from(document.querySelectorAll('.sheetCommentInput'))
+    .map((campo,index)=>({hoja:index+1,comentario:campo.value.trim()}))
+    .filter(item=>item.comentario!=='');
+  return {
+    client:{
+      name:val('clientName'),phone:val('clientPhone'),email:val('clientEmail'),
+      street:val('clientStreet'),colony:val('clientColony'),zip:val('clientZip'),
+      city:val('clientCity'),state:val('clientState'),references:val('clientReferences')
+    },
+    specs:{
+      size:size.value,sizeLabel:size.value+' pulgadas',
+      photos:Number($('photos').value)||0,
+      totalSheets:calc.totalSheets||15,
+      automaticSheets:calc.automatic||0,voluntarySheets:calc.vol||0,
+      cover:selected('cover'),coverLabel:optionLabel('cover'),
+      back:selected('back'),backLabel:optionLabel('back'),
+      spine:selected('spine'),spineLabel:optionLabel('spine'),
+      photoDesign:document.querySelector('input[name="photoDesign"]:checked')?.value||'',
+      coverTitle:val('coverTitle'),
+      coverEngrave:engraveText('cover'),backEngrave:engraveText('back'),spineEngrave:engraveText('spine'),
+      interiorStyle:document.querySelector('input[name="interiorStyle"]:checked')?.value||'',
+      vinylColor:selectedColor,
+      uploadMode:mode,
+      uploadModeLabel:mode==='sheets'?'Organizadas por hoja':'Todas juntas',
+      discountCode:val('discountCode').toUpperCase()
+    },
+    totals:{
+      subtotal:Math.round(calc.subtotal||0),discount:Math.round(calc.discount||0),
+      discountRate:calc.discountRate||0,
+      total:Math.round(window.__alDesignTotal||0),
+      deposit:Math.round(window.__alDesignDeposit||0)
+    },
+    comments:val('clientComments'),
+    sheetComments:sheetComments
+  };
+}
+function makeBatches(files){
+  const batches=[];let batch=[],bytes=0;
+  for(const item of files){
+    if(batch.length&&(batch.length>=6||bytes+item.file.size>15*1024*1024)){
+      batches.push(batch);batch=[];bytes=0;
+    }
+    batch.push(item);bytes+=item.file.size;
+  }
+  if(batch.length)batches.push(batch);
+  return batches;
+}
+function setProgress(done,total,label){
+  $('submitProgressWrap').style.display='block';
+  $('submitProgress').value=total?Math.round(done/total*100):0;
+  $('submitStatus').textContent=label;
+}
+function uploadBatch(batch,orderId,token,onProgress){
+  return new Promise((resolve,reject)=>{
+    const fd=new FormData();
+    batch.forEach(item=>fd.append(item.path,item.file,item.file.name));
+    const xhr=new XMLHttpRequest();
+    xhr.open('POST',AL_DESIGN_API_URL+'/api/orders/'+orderId+'/files');
+    xhr.setRequestHeader('X-Upload-Token',token);
+    xhr.upload.onprogress=e=>{if(e.lengthComputable)onProgress(e.loaded/e.total);};
+    xhr.onload=()=>{
+      let data={};try{data=JSON.parse(xhr.responseText);}catch(e){}
+      if(xhr.status>=200&&xhr.status<300&&data.ok)resolve(data);
+      else reject(new Error(data.error||'No se pudieron subir las fotografías.'));
+    };
+    xhr.onerror=()=>reject(new Error('Se cortó la conexión al subir las fotografías.'));
+    xhr.send(fd);
+  });
+}
+async function submitOrder(){
+  const btn=$('submitOrderButton'),errBox=$('submitError');
+  errBox.style.display='none';
+  if(!AL_DESIGN_API_URL||AL_DESIGN_API_URL.includes('PEGA_AQUI')){
+    errBox.textContent='La página todavía no está conectada al panel de pedidos. Avísanos por WhatsApp, por favor.';
+    errBox.style.display='block';return;
+  }
+  const meta=collectMeta();
+  const {files}=collectFiles();
+  const interior=files.filter(f=>/^(hoja-\d+|todas-juntas)\//.test(f.path));
+  const problems=[];
+  if(!meta.client.name)problems.push('tu nombre completo');
+  if(!meta.client.phone)problems.push('tu teléfono / WhatsApp');
+  if(!interior.length)problems.push('al menos una fotografía interior');
+  if(problems.length){
+    errBox.textContent='Antes de enviar, falta: '+problems.join(', ')+'.';
+    errBox.style.display='block';
+    errBox.scrollIntoView({behavior:'smooth',block:'center'});
+    return;
+  }
+  btn.disabled=true;btn.textContent='ENVIANDO TU PEDIDO...';
+  try{
+    if(!pending){
+      setProgress(0,files.length,'Creando tu pedido...');
+      const r=await fetch(AL_DESIGN_API_URL+'/api/orders',{
+        method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(meta)
+      });
+      const data=await r.json().catch(()=>({}));
+      if(!r.ok||!data.ok)throw new Error(data.error||'No se pudo crear el pedido.');
+      pending={orderId:data.id,uploadToken:data.uploadToken,folio:data.folio,
+               batches:makeBatches(files),doneBatches:new Set(),totalFiles:files.length};
+    }
+    let uploaded=0;
+    pending.batches.forEach((b,i)=>{if(pending.doneBatches.has(i))uploaded+=b.length;});
+    for(let i=0;i<pending.batches.length;i++){
+      if(pending.doneBatches.has(i))continue;
+      const batch=pending.batches[i];
+      await uploadBatch(batch,pending.orderId,pending.uploadToken,frac=>{
+        setProgress(uploaded+batch.length*frac,pending.totalFiles,
+          'Subiendo fotografías... '+Math.min(pending.totalFiles,Math.round(uploaded+batch.length*frac))+' de '+pending.totalFiles);
+      });
+      pending.doneBatches.add(i);uploaded+=batch.length;
+      setProgress(uploaded,pending.totalFiles,'Subiendo fotografías... '+uploaded+' de '+pending.totalFiles);
+    }
+    setProgress(pending.totalFiles,pending.totalFiles,'Confirmando tu pedido...');
+    const r2=await fetch(AL_DESIGN_API_URL+'/api/orders/'+pending.orderId+'/complete',{
+      method:'POST',headers:{'Content-Type':'application/json','X-Upload-Token':pending.uploadToken},
+      body:JSON.stringify({token:pending.uploadToken})
+    });
+    const done=await r2.json().catch(()=>({}));
+    if(!r2.ok||!done.ok)throw new Error(done.error||'No se pudo confirmar el pedido.');
+    $('orderFolio').textContent=done.folio||pending.folio;
+    $('submitDone').style.display='block';
+    $('submitProgressWrap').style.display='none';
+    btn.textContent='PEDIDO ENVIADO ✓';
+    const wa=$('whatsappReceipt');
+    wa.href=wa.href.replace(encodeURIComponent('mi pedido'),encodeURIComponent('mi pedido '+(done.folio||pending.folio)));
+    $('submitDone').scrollIntoView({behavior:'smooth',block:'center'});
+    pending=null;
+  }catch(e){
+    btn.disabled=false;btn.textContent='REINTENTAR ENVÍO';
+    errBox.textContent='No se pudo enviar: '+e.message+' Tus datos y fotografías siguen aquí; revisa tu internet y dale REINTENTAR ENVÍO.';
+    errBox.style.display='block';
+  }
+}
+$('submitOrderButton').addEventListener('click',submitOrder);
+})();
+</script>
+<script>
+document.addEventListener('error',function(e){
+var t=e.target;
+if(t&&t.tagName==='IMG'&&t.src.indexOf('cdn.jsdelivr.net/gh/AliceHusni/al-design@main/')!==-1&&!t.dataset.fallback){
+t.dataset.fallback='1';
+t.src=t.src.replace('https://cdn.jsdelivr.net/gh/AliceHusni/al-design@main/','https://raw.githubusercontent.com/AliceHusni/al-design/refs/heads/main/');
+}
+},true);
+</script>
+</body>
+</html>
