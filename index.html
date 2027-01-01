@@ -7,6 +7,11 @@
 <style>
 :root{--cream:#f7f3ed;--paper:#fffdf9;--ink:#493b32;--muted:#85796e;--gold:#b49a72;--line:#e8dfd4}
 *{box-sizing:border-box}
+html,body{max-width:100%;overflow-x:clip}
+img,video{max-width:100%}
+img{background:#efe9e0}
+input,select,textarea{max-width:100%}
+.btn{max-width:100%;white-space:normal;text-align:center;line-height:1.35}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.55}
 button,input,select{font:inherit}
@@ -58,13 +63,66 @@ button,input,select{font:inherit}
 .fine{font-size:11px;color:var(--muted);margin-top:12px}
 .footer{text-align:center;padding:30px 0 45px;color:var(--muted);font-size:11px;letter-spacing:1px}
 .pill{background:#eee7de;padding:4px 8px;font-size:10px}
-@media(max-width:600px){.wrap{padding:0 16px}.hero{padding:50px 0 42px}.builder{padding:18px}.total{font-size:21px}}
+@media(max-width:700px){
+.wrap{padding:0 14px}
+.section{padding:34px 0}
+.section-head{margin-bottom:20px}
+.section-head h2{font-size:28px}
+.catalog{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.size-card{padding:16px 10px}
+.size-card h3{font-size:19px}
+.price{font-size:20px}
+.size-card p{font-size:11px}
+.hero{padding:38px 2px 34px!important}
+.hero h1{font-size:31px;line-height:1.18}
+.hero p{font-size:14px}
+.btn{display:block;width:100%;padding:14px 16px}
+.builder{padding:20px 14px;margin:18px auto 44px}
+.builder h2{font-size:27px}
+.step{padding:20px 0}
+.step h3{font-size:19px}
+.field input,.field select,.field textarea{font-size:16px;padding:12px}
+.choices{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.choice{padding:10px 8px;font-size:11.5px;min-width:0}
+.choice strong{font-size:12.5px}
+label.choice{margin:8px 0}
+.subpanel{padding:12px}
+.subpanel img{max-width:100%!important;height:auto!important;max-height:190px}
+.interior-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+.interior-grid label{min-width:0;font-size:12px}
+.interior-grid strong{display:block;margin:4px 0 7px;line-height:1.3}
+.interior-grid img{height:105px!important}
+.swatches{gap:10px}
+.swatch{width:42px;height:42px}
+.summary{padding:16px 12px}
+.line{font-size:12.5px}
+.line span:first-child{min-width:0}
+.line span:last-child,.total span:last-child{white-space:nowrap}
+.total{font-size:20px}
+#discountCode{width:100%;border:1px solid var(--line);background:white;padding:12px;color:var(--ink);font-size:16px}
+#extraPhotos{width:100%;border:1px solid var(--line);background:white;padding:12px;color:var(--ink);font-size:16px;margin:8px 0}
+input[type=file]{width:100%;font-size:14px}
+#orderSummary{padding:16px!important}
+.review-total-row{flex-direction:column;align-items:flex-start!important;gap:2px}
+.review-total-row h2{margin:4px 0;font-size:24px}
+.footer{padding:26px 16px 40px;letter-spacing:.5px;line-height:1.7}
+#gallery6{padding:24px 14px 42px!important;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+#gallery6 h2{margin-top:48px;font-size:26px}
+#gallery6>div{grid-template-columns:minmax(0,1fr)!important;gap:14px!important}
+#gallery6 video{width:100%;height:auto;background:#000}
+#gallery6>button{top:10px!important;right:10px!important;padding:11px 14px!important;z-index:2}
+}
+@media(max-width:380px){
+.hero h1{font-size:28px}
+.size-card h3{font-size:17px}
+.price{font-size:18px}
+}
 </style>
 </head>
 <body>
 <section id="inicio" style="width:100%;max-width:1500px;margin:0 auto 0;position:relative;">
-  <img
-    src="https://raw.githubusercontent.com/AliceHusni/al-design/refs/heads/main/portada-al-design.webp"
+  <img fetchpriority="high" decoding="async"
+    src="https://cdn.jsdelivr.net/gh/AliceHusni/al-design@main/portada-al-design.png"
     alt="AL Design - From Moments to Memories"
     style="width:100%;height:auto;display:block;"
   >
@@ -108,36 +166,36 @@ button,input,select{font:inherit}
   <h3>05. Elige el estilo de tu interior</h3>
  <p class="muted">Selecciona el diseño que más te guste para las páginas de tu álbum.</p>
 
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;">
+<div class="interior-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;">
 
   <label style="cursor:pointer;">
     <input type="radio" name="interiorStyle" value="Clásico con fondo de colores" checked>
     <strong>Clásico con fondo de colores</strong>
-    <img src="https://raw.githubusercontent.com/AliceHusni/al-design/refs/heads/main/A%CC%81lbum%20cla%CC%81sico%20con%20collage%20colorido.png" style="width:100%;height:160px;object-fit:contain;border-radius:8px;">
+    <img decoding="async" src="https://cdn.jsdelivr.net/gh/AliceHusni/al-design@main/lbum_cl_sico_con_collage_colorido.jpg" style="width:100%;height:160px;object-fit:contain;border-radius:8px;">
   </label>
 
   <label style="cursor:pointer;">
     <input type="radio" name="interiorStyle" value="Clásico con cubos">
     <strong>Clásico con cubos</strong>
-    <img src="https://raw.githubusercontent.com/AliceHusni/al-design/refs/heads/main/A%CC%81lbum%20cla%CC%81sico%20de%20LEGOLAND.png" style="width:100%;height:160px;object-fit:contain;border-radius:8px;">
+    <img decoding="async" src="https://cdn.jsdelivr.net/gh/AliceHusni/al-design@main/lbum_cl_sico_de_LEGOLAND.jpg" style="width:100%;height:160px;object-fit:contain;border-radius:8px;">
   </label>
 
   <label style="cursor:pointer;">
     <input type="radio" name="interiorStyle" value="Blanco clásico">
     <strong>Blanco clásico</strong>
-    <img src="https://raw.githubusercontent.com/AliceHusni/al-design/refs/heads/main/A%CC%81lbum%20familiar%20entre%20globos%20pastel.png" style="width:100%;height:160px;object-fit:contain;border-radius:8px;">
+    <img decoding="async" src="https://cdn.jsdelivr.net/gh/AliceHusni/al-design@main/lbum_familiar_entre_globos_pastel.jpg" style="width:100%;height:160px;object-fit:contain;border-radius:8px;">
   </label>
 
   <label style="cursor:pointer;">
     <input type="radio" name="interiorStyle" value="Scrapbook divertido">
     <strong>Scrapbook divertido</strong>
-    <img src="https://raw.githubusercontent.com/AliceHusni/al-design/refs/heads/main/A%CC%81lbum%20familiar_%20recuerdos%20de%20viaje.png" style="width:100%;height:160px;object-fit:contain;border-radius:8px;">
+    <img decoding="async" src="https://cdn.jsdelivr.net/gh/AliceHusni/al-design@main/lbum_familiar__recuerdos_de_viaje.jpg" style="width:100%;height:160px;object-fit:contain;border-radius:8px;">
   </label>
 
   <label style="cursor:pointer;">
     <input type="radio" name="interiorStyle" value="Elegante con movimiento">
     <strong>Elegante con movimiento</strong>
-    <img src="https://raw.githubusercontent.com/AliceHusni/al-design/refs/heads/main/Elegante%20movimiento%20en%20el%20jardi%CC%81n.png" style="width:100%;height:160px;object-fit:contain;border-radius:8px;">
+    <img decoding="async" src="https://cdn.jsdelivr.net/gh/AliceHusni/al-design@main/Elegante_movimiento_en_el_jard_n.jpg" style="width:100%;height:160px;object-fit:contain;border-radius:8px;">
   </label>
 
 </div>
@@ -233,7 +291,7 @@ button,input,select{font:inherit}
 <h3>04. Resumen de tu álbum</h3>
 <div id="reviewSummaryLines"></div>
 <hr>
-<div style="display:flex;justify-content:space-between;align-items:center;">
+<div class="review-total-row" style="display:flex;justify-content:space-between;align-items:center;">
 <h2>Total de tu pedido</h2>
 <h2 id="reviewTotal">$0</h2>
 </div>
@@ -293,19 +351,19 @@ const backBox=document.getElementById('backDetails');
 const spineBox=document.getElementById('spineDetails');
 coverBox.innerHTML='';backBox.innerHTML='';spineBox.innerHTML='';
 if(cover==='vinyl'){
-coverBox.innerHTML='<div class="subpanel"><h4>Ejemplo de vinipiel lisa</h4><img src="https://raw.githubusercontent.com/AliceHusni/al-design/refs/heads/main/Tres%20a%CC%81lbumes%20sobre%20ma%CC%81rmol%20beige.png" alt="Ejemplo de vinipiel lisa" style="width:220px;height:180px;object-fit:contain;display:block;margin:12px auto;border:1px solid #e8dfd4;"></div>';
+coverBox.innerHTML='<div class="subpanel"><h4>Ejemplo de vinipiel lisa</h4><img decoding="async" src="https://cdn.jsdelivr.net/gh/AliceHusni/al-design@main/Tres__lbumes_sobre_m_rmol_beige.jpg" alt="Ejemplo de vinipiel lisa" style="width:220px;height:180px;object-fit:contain;display:block;margin:12px auto;border:1px solid #e8dfd4;"></div>';
 }
 if(back==='vinyl'){
-backBox.innerHTML='<div class="subpanel"><h4>Ejemplo de vinipiel lisa</h4><img src="https://raw.githubusercontent.com/AliceHusni/al-design/refs/heads/main/Tres%20a%CC%81lbumes%20sobre%20ma%CC%81rmol%20beige.png" alt="Ejemplo de vinipiel lisa" style="width:220px;height:180px;object-fit:contain;display:block;margin:12px auto;border:1px solid #e8dfd4;"></div>';
+backBox.innerHTML='<div class="subpanel"><h4>Ejemplo de vinipiel lisa</h4><img decoding="async" src="https://cdn.jsdelivr.net/gh/AliceHusni/al-design@main/Tres__lbumes_sobre_m_rmol_beige.jpg" alt="Ejemplo de vinipiel lisa" style="width:220px;height:180px;object-fit:contain;display:block;margin:12px auto;border:1px solid #e8dfd4;"></div>';
 }
 if(spine==='vinyl'){
-spineBox.innerHTML='<div class="subpanel"><h4>Ejemplo de vinipiel lisa</h4><img src="https://raw.githubusercontent.com/AliceHusni/al-design/refs/heads/main/Tres%20a%CC%81lbumes%20sobre%20ma%CC%81rmol%20beige.png" alt="Ejemplo de vinipiel lisa" style="width:220px;height:180px;object-fit:contain;display:block;margin:12px auto;border:1px solid #e8dfd4;"></div>';
+spineBox.innerHTML='<div class="subpanel"><h4>Ejemplo de vinipiel lisa</h4><img decoding="async" src="https://cdn.jsdelivr.net/gh/AliceHusni/al-design@main/Tres__lbumes_sobre_m_rmol_beige.jpg" alt="Ejemplo de vinipiel lisa" style="width:220px;height:180px;object-fit:contain;display:block;margin:12px auto;border:1px solid #e8dfd4;"></div>';
 }
 if(cover==='acrylic'){
-coverBox.innerHTML='<div class="subpanel"><h4>Ejemplo de portada de acrílico</h4><img src="https://raw.githubusercontent.com/AliceHusni/al-design/main/portada-acrilico.png" alt="Ejemplo de portada de acrílico" style="width:220px;height:180px;object-fit:contain;display:block;margin:12px auto;border:1px solid #e8dfd4;"></div>';
+coverBox.innerHTML='<div class="subpanel"><h4>Ejemplo de portada de acrílico</h4><img decoding="async" src="https://cdn.jsdelivr.net/gh/AliceHusni/al-design@main/portada-acrilico.jpg" alt="Ejemplo de portada de acrílico" style="width:220px;height:180px;object-fit:contain;display:block;margin:12px auto;border:1px solid #e8dfd4;"></div>';
 }
 if(back==='acrylic'){
-backBox.innerHTML='<div class="subpanel"><h4>Ejemplo de contraportada de acrílico</h4><img src="https://raw.githubusercontent.com/AliceHusni/al-design/main/portada-acrilico.png" alt="Ejemplo de contraportada de acrílico" style="width:220px;height:180px;object-fit:contain;display:block;margin:12px auto;border:1px solid #e8dfd4;"></div>';
+backBox.innerHTML='<div class="subpanel"><h4>Ejemplo de contraportada de acrílico</h4><img decoding="async" src="https://cdn.jsdelivr.net/gh/AliceHusni/al-design@main/portada-acrilico.jpg" alt="Ejemplo de contraportada de acrílico" style="width:220px;height:180px;object-fit:contain;display:block;margin:12px auto;border:1px solid #e8dfd4;"></div>';
 }
 if(cover==='photo'){
 coverBox.innerHTML=`
@@ -323,18 +381,18 @@ ${textField('coverTitle','¿Qué quieres que diga el título de tu portada?')}
 const showPhotoExample=()=>{
 const chosen=coverBox.querySelector('input[name="photoDesign"]:checked').value;
 const examples={
-'Una fotografía':'https://raw.githubusercontent.com/AliceHusni/al-design/refs/heads/main/832eeb4e-1a40-4d75-bb86-3a01a571c4c4%202.JPG',
-'Dos fotografías':'https://raw.githubusercontent.com/AliceHusni/al-design/refs/heads/main/dosfotos.jpg',
-'Tres fotografías':'https://raw.githubusercontent.com/AliceHusni/al-design/refs/heads/main/tresfotos.jpg',
-'Diseño especial personalizado':'https://raw.githubusercontent.com/AliceHusni/al-design/refs/heads/main/Portada%20rosa%20con%20rostro%20difuminado.png'
+'Una fotografía':'https://cdn.jsdelivr.net/gh/AliceHusni/al-design@main/832eeb4e-1a40-4d75-bb86-3a01a571c4c4_2.JPG',
+'Dos fotografías':'https://cdn.jsdelivr.net/gh/AliceHusni/al-design@main/dosfotos.jpg',
+'Tres fotografías':'https://cdn.jsdelivr.net/gh/AliceHusni/al-design@main/tresfotos.jpg',
+'Diseño especial personalizado':'https://cdn.jsdelivr.net/gh/AliceHusni/al-design@main/Portada_rosa_con_rostro_difuminado.jpg'
 };
-coverBox.querySelector('#photoExample').innerHTML='<img src="'+examples[chosen]+'" style="width:100%;max-width:350px;height:auto;display:block;margin:15px auto;border:1px solid #e8dfd4;">';
+coverBox.querySelector('#photoExample').innerHTML='<img decoding="async" src="'+examples[chosen]+'" style="width:100%;max-width:350px;height:auto;display:block;margin:15px auto;border:1px solid #e8dfd4;">';
 };
 coverBox.querySelectorAll('input[name="photoDesign"]').forEach(input=>input.addEventListener('change',showPhotoExample));
 showPhotoExample();
 }
 if(cover==='engrave'){
-coverBox.innerHTML=engravePanel('cover','Portada')+'<div class="subpanel"><h4>Ejemplo de vinipiel con grabado en caliente</h4><img src="https://raw.githubusercontent.com/AliceHusni/al-design/refs/heads/main/IMG_5648.jpg" alt="Ejemplo de vinipiel con grabado en caliente" style="width:220px;height:180px;object-fit:contain;display:block;margin:12px auto;border:1px solid #e8dfd4;"></div>';
+coverBox.innerHTML=engravePanel('cover','Portada')+'<div class="subpanel"><h4>Ejemplo de vinipiel con grabado en caliente</h4><img decoding="async" src="https://cdn.jsdelivr.net/gh/AliceHusni/al-design@main/IMG_5648.jpg" alt="Ejemplo de vinipiel con grabado en caliente" style="width:220px;height:180px;object-fit:contain;display:block;margin:12px auto;border:1px solid #e8dfd4;"></div>';
 }
 if(back==='engrave')backBox.innerHTML=engravePanel('back','Contraportada');
 if(spine==='engrave'){
@@ -579,21 +637,21 @@ function openGallery(inch){
   gallery.style.cssText='position:fixed;inset:0;background:rgba(35,25,18,.92);z-index:9999;overflow:auto;padding:35px 20px;color:white;text-align:center;';
 
   gallery.innerHTML=`
-    <button onclick="document.getElementById('gallery6').remove()"
+    <button onclick="closeGallery()"
       style="position:fixed;top:15px;right:20px;background:#fff;color:#382719;border:0;padding:12px 18px;cursor:pointer;">
       CERRAR ×
     </button>
 
     <h2>Álbum de ${inch} pulgadas</h2>
     <p>Conoce nuestros álbumes</p>
-<img
-  src="https://raw.githubusercontent.com/AliceHusni/al-design/refs/heads/main/${inch}%20pulgadas.png"
+<img decoding="async"
+  src="https://cdn.jsdelivr.net/gh/AliceHusni/al-design@main/${({6:'6_pulgadas.jpg',8:'8_pulgadas.png',10:'10_pulgadas.jpg',12:'12_pulgadas.png',14:'14_pulgadas.jpg'})[inch]}"
   alt="Álbum de ${inch} pulgadas"
   style="display:block;width:100%;max-width:650px;height:auto;object-fit:contain;margin:25px auto;border-radius:10px;"
 >
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;max-width:1100px;margin:25px auto;">
       ${Array.from({length:total},(_,i)=>`
-        <video controls playsinline preload="metadata"
+        <video controls playsinline preload="${window.matchMedia('(max-width:700px)').matches?'none':'metadata'}"
           style="width:100%;border-radius:8px;"
           src="https://raw.githubusercontent.com/AliceHusni/al-design/refs/heads/main/album-${inch}-video${i+1}.mp4">
         </video>
@@ -602,7 +660,22 @@ function openGallery(inch){
   `;
 
   document.body.appendChild(gallery);
+  document.body.style.overflow='hidden';
 }
+function closeGallery(){
+  const g=document.getElementById('gallery6');
+  if(g) g.remove();
+  document.body.style.overflow='';
+}
+</script>
+<script>
+document.addEventListener('error',function(e){
+var t=e.target;
+if(t&&t.tagName==='IMG'&&t.src.indexOf('cdn.jsdelivr.net/gh/AliceHusni/al-design@main/')!==-1&&!t.dataset.fallback){
+t.dataset.fallback='1';
+t.src=t.src.replace('https://cdn.jsdelivr.net/gh/AliceHusni/al-design@main/','https://raw.githubusercontent.com/AliceHusni/al-design/refs/heads/main/');
+}
+},true);
 </script>
 </body>
 </html>
